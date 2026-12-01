@@ -1,6 +1,6 @@
-import {showVault,closeVault} from "./vault.js";
+import {showVault,closeVault} from "./vault.js?v=links1";
 import {showBoard,closeBoard} from "./blackboard.js";
-import {showMission,closeMission} from "./mission.js?v=category2";
+import {showMission,closeMission} from "./mission.js?v=vault1";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js";
 import {showCalendar,closeCalendar} from "./calendar.js";
 import {showAdmin} from "./admin.js";
@@ -38,7 +38,7 @@ window.renderDashboard=()=>{
  };
  root.textContent='Termine werden geladen …';const listen=(name,assign)=>onSnapshot(collection(db,name),snap=>{assign(snap.docs.map(d=>({...d.data(),id:d.id})));ready.add(name);failed.delete(name);draw()},()=>{failed.add(name);draw()});const stops=[listen('calendar',v=>events=v),listen('users',v=>members=v.filter(m=>m.active===true)),listen('attendance',v=>responses=v),listen('availability',v=>availability=v),listen('tasks',v=>tasks=v),listen('blackboard',v=>boardNotes=v),listen('boardInteractions',v=>boardVotes=v)];dashboardStop=()=>stops.forEach(stop=>stop());dashboardTimer=setInterval(draw,60000);
 };
-window.renderVault=()=>{if(session)showVault(document.querySelector('#app'),session.user,session.profile)};window.closeBandCalendar=()=>{closeVault();closeCalendar();closeRehearsal();closeMission();closeBoard()};window.renderBoard=()=>{if(session)showBoard(document.querySelector('#app'),db,session.user,session.profile)};window.renderMission=()=>{if(session)showMission(document.querySelector('#app'),db,session.user)};window.renderRehearsal=()=>{if(session)showRehearsal(document.querySelector('#app'),db,session.user)};
+let pendingVaultTarget=null;window.openVaultRecording=(id,time)=>{pendingVaultTarget={id,time};go("vault")};window.renderVault=()=>{const target=pendingVaultTarget;pendingVaultTarget=null;if(session)showVault(document.querySelector("#app"),session.user,session.profile,db,target)};window.closeBandCalendar=()=>{closeVault();closeCalendar();closeRehearsal();closeMission();closeBoard()};window.renderBoard=()=>{if(session)showBoard(document.querySelector('#app'),db,session.user,session.profile)};window.renderMission=()=>{if(session)showMission(document.querySelector('#app'),db,session.user)};window.renderRehearsal=()=>{if(session)showRehearsal(document.querySelector('#app'),db,session.user)};
 window.renderBandCalendar=()=>{if(session)showCalendar(document.querySelector('#app'),db,session.user)};
 window.renderMemberProfile=()=>{if(session)showAdmin(document.querySelector('#app'),db,session.user,session.profile);};
 function lock(){closeVault();window.closeDashboard();closeCalendar();closeRehearsal();closeMission();closeBoard();session=null; if(typeof go==='function')go('home');shell.hidden=true;gate.hidden=false;form.hidden=true;reg.hidden=true;verify.hidden=true;pending.hidden=true;account.textContent='';}
