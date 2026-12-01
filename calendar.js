@@ -1,25 +1,30 @@
 import {collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-let stop=()=>{}, month=new Date(), selected='', events=[];
+let stop=()=>{}, month=new Date(), selected='', events=[], view='month', alive=0;
 const types={rehearsal:'Probe',gig:'Konzert',studio:'Studio',other:'Sonstiges'};
 const dateKey=(y,m,d)=>[y,String(m+1).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
-export function closeCalendar(){stop();stop=()=>{}}
+const colors={rehearsal:'#e0bb32',gig:'#ef839e',studio:'#86c8f2',other:'#c5a5db'};
+const key=d=>dateKey(d.getFullYear(),d.getMonth(),d.getDate());
+const plus=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return key(d)};
+const covers=(e,k)=>e.date<=k&&(e.endDate||e.date)>=k;
+export function closeCalendar(){alive++;stop();stop=()=>{}}
 export function showCalendar(root,db,user){
- closeCalendar();events=[];
+ closeCalendar();const token=alive;events=[];
  const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};
  function render(){window.backWithin=null;
- root.replaceChildren();el('h2','Bandkalender');
+ if(token!==alive)return;root.replaceChildren();el('h2','Bandkalender');const tabs=el('div','');tabs.className='actions';for(const [v,label] of [['month','Monat'],['week','Woche'],['list','Liste']]){const b=el('button',label,tabs);b.setAttribute('aria-pressed',String(view===v));if(view===v)b.style.borderColor='#e0bb32';b.onclick=()=>{view=v;selected='';render()}}const today=el('button','Heute',tabs);today.onclick=()=>{month=new Date();selected=key(month);render()};
  const bar=el('div','');bar.className='month';
- const prev=el('button','‹',bar);prev.onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);render()};
- el('h3',month.toLocaleDateString('de-DE',{month:'long',year:'numeric'}),bar);
- const next=el('button','›',bar);next.onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);render()};
- const grid=el('div','');grid.className='days';for(const d of ['Mo','Di','Mi','Do','Fr','Sa','So'])el('span',d,grid);
- const y=month.getFullYear(),m=month.getMonth();for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++)el('span','',grid);
- for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=dateKey(y,m,d),count=events.filter(e=>e.date===k).length;const b=el('button',String(d)+(count?' •'+count:''),grid);if(k===selected)b.className='selected';b.onclick=()=>{selected=k;render()}}
+ const prev=el('button','‹',bar);prev.onclick=()=>{month=view==='week'?new Date(plus(key(month),-7)+'T12:00:00'):new Date(month.getFullYear(),month.getMonth()-1,1);selected='';render()};
+ const first= view==='week'?plus(key(month),-((month.getDay()+6)%7)):dateKey(month.getFullYear(),month.getMonth(),1),last=view==='week'?plus(first,6):dateKey(month.getFullYear(),month.getMonth(),new Date(month.getFullYear(),month.getMonth()+1,0).getDate());el('h3',view==='week'?first.split('-').reverse().join('.')+' – '+last.split('-').reverse().join('.'):month.toLocaleDateString('de-DE',{month:'long',year:'numeric'}),bar);
+ const next=el('button','›',bar);next.onclick=()=>{month=view==='week'?new Date(plus(key(month),7)+'T12:00:00'):new Date(month.getFullYear(),month.getMonth()+1,1);selected='';render()};
+ if(view!=='list'){const grid=el('div','');grid.className='days';for(const d of ['Mo','Di','Mi','Do','Fr','Sa','So'])el('span',d,grid);
+ const y=month.getFullYear(),m=month.getMonth();for(let i=0;i<(view==='week'?0:(new Date(y,m,1).getDay()+6)%7);i++)el('span','',grid);
+ for(let k=first;k<=last;k=plus(k,1)){const matches=events.filter(e=>covers(e,k));const b=el('button',String(Number(k.slice(-2))),grid);for(const t of new Set(matches.map(e=>e.type))){const dot=el('span',' •',b);dot.style.color=colors[t]||colors.other;}if(k===selected)b.className='selected';b.onclick=()=>{selected=selected===k?'':k;render()}}}
  const add=el('button','+ Termin erstellen');add.onclick=()=>editor();
- el('h3',selected?'Termine am '+selected.split('-').reverse().join('.'):'Termine im Monat');
- const visible=events.filter(e=>selected?e.date===selected:e.date?.startsWith(dateKey(y,m,1).slice(0,7))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+ el('h3',selected?'Termine am '+selected.split('-').reverse().join('.'):view==='week'?'Termine der Woche':'Termine im Monat');
+ const visible=events.filter(e=>selected?covers(e,selected):e.date<=last&&(e.endDate||e.date)>=first).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+ const exportButton=el('button','ICS exportieren');exportButton.onclick=()=>exportICS(visible);exportButton.disabled=!visible.length;
  if(!visible.length)el('p','Keine Termine vorhanden.');
- for(const e of visible){const card=el('section','');card.className='panel';el('h3',e.title,card);el('p',(types[e.type]||'Termin')+' · '+e.date.split('-').reverse().join('.')+' · '+e.start+(e.end?' – '+e.end:''),card);if(e.location)el('p',e.location,card);if(e.notes)el('p',e.notes,card);const edit=el('button','Bearbeiten',card);edit.onclick=()=>editor(e);const del=el('button','Löschen',card);del.onclick=async()=>{if(confirm('Termin wirklich löschen?'))try{await deleteDoc(doc(db,'calendar',e.id))}catch(err){alert('Löschen fehlgeschlagen: '+err.code)}}}
+ for(const e of visible){const card=el('section','');card.className='panel';el('h3',e.title,card).style.color=colors[e.type]||colors.other;el('p',(types[e.type]||'Termin')+' · '+e.date.split('-').reverse().join('.')+(e.endDate&&e.endDate!==e.date?' – '+e.endDate.split('-').reverse().join('.'):'')+' · '+(e.allDay?'Ganztägig':e.start+(e.end?' – '+e.end:'')),card);if(e.location)el('p',e.location,card);if(e.notes)el('p',e.notes,card);const edit=el('button','Bearbeiten',card);edit.onclick=()=>editor(e);const del=el('button','Löschen',card);del.onclick=async()=>{if(confirm('Termin wirklich löschen?'))try{await deleteDoc(doc(db,'calendar',e.id))}catch(err){alert('Löschen fehlgeschlagen: '+err.code)}}}
  }
  function editor(e={}){window.backWithin=()=>{if(confirm('Terminbearbeitung verlassen? Nicht gespeicherte Änderungen gehen verloren.'))render()};
  root.replaceChildren();el('h2',e.id?'Termin bearbeiten':'Neuer Termin');const f=el('form','');f.className='panel';
@@ -27,9 +32,18 @@ export function showCalendar(root,db,user){
  const title=field('Titel','title','text',true);title.maxLength=120;
  const label=el('label','Kategorie',f),type=el('select','',label);for(const [k,v] of Object.entries(types)){const o=el('option',v,type);o.value=k}type.value=e.type||'rehearsal';
  const date=field('Datum','date','date',true);date.value=e.date||selected||dateKey(month.getFullYear(),month.getMonth(),1);
- const start=field('Beginn','start','time',true),end=field('Ende (optional)','end','time'),location=field('Ort','location'),notes=field('Notizen','notes');location.maxLength=250;notes.maxLength=1000;
- const save=el('button','Speichern',f);save.type='submit';const cancel=el('button','Abbrechen',f);cancel.type='button';cancel.onclick=render;const status=el('p','',f);
- f.onsubmit=async ev=>{ev.preventDefault();if(!title.value.trim()){status.textContent='Bitte Titel eingeben.';return}save.disabled=true;try{const data={title:title.value.trim(),type:type.value,date:date.value,start:start.value,end:end.value,location:location.value,notes:notes.value,updatedAt:serverTimestamp()};if(e.id)await updateDoc(doc(db,'calendar',e.id),data);else await addDoc(collection(db,'calendar'),{...data,createdBy:user.uid,createdAt:serverTimestamp()});selected=date.value;month=new Date(Number(selected.slice(0,4)),Number(selected.slice(5,7))-1,1);render()}catch(err){status.textContent='Speichern fehlgeschlagen: '+err.code}finally{save.disabled=false}};
+ const endDate=field('Enddatum (optional)','endDate','date');const allDay=field('Ganztägig','allDay','checkbox');allDay.checked=!!e.allDay;const start=field('Beginn','start','time',true),end=field('Ende (optional)','end','time'),location=field('Ort','location'),notes=field('Notizen','notes');location.maxLength=250;notes.maxLength=1000;const toggle=()=>{start.disabled=end.disabled=allDay.checked;start.required=!allDay.checked};allDay.onchange=toggle;toggle();
+ const save=el('button','Speichern',f);save.type='submit';const cancel=el('button','Abbrechen',f);cancel.type='button';cancel.onclick=()=>window.backWithin();const status=el('p','',f);
+ f.onsubmit=async ev=>{ev.preventDefault();if(!title.value.trim()){status.textContent='Bitte Titel eingeben.';return}if(endDate.value&&endDate.value<date.value||!allDay.checked&&end.value&&(!endDate.value||endDate.value===date.value)&&end.value<=start.value){status.textContent='Ende muss nach Beginn liegen.';return}save.disabled=true;try{const data={title:title.value.trim(),type:type.value,date:date.value,endDate:endDate.value||date.value,allDay:allDay.checked,start:allDay.checked?'':start.value,end:allDay.checked?'':end.value,location:location.value,notes:notes.value,updatedAt:serverTimestamp()};if(e.id)await updateDoc(doc(db,'calendar',e.id),data);else await addDoc(collection(db,'calendar'),{...data,createdBy:user.uid,createdAt:serverTimestamp()});if(token!==alive)return;selected=date.value;month=new Date(Number(selected.slice(0,4)),Number(selected.slice(5,7))-1,1);render()}catch(err){status.textContent='Speichern fehlgeschlagen: '+err.code}finally{save.disabled=false}};
  }
- render();stop=onSnapshot(collection(db,'calendar'),snap=>{events=snap.docs.map(d=>({...d.data(),id:d.id}));if(!root.querySelector('form'))render()},err=>{el('p','Kalender nicht verfügbar: '+err.code)});
+ render();stop=onSnapshot(collection(db,'calendar'),snap=>{if(token!==alive)return;events=snap.docs.map(d=>({...d.data(),id:d.id}));if(!root.querySelector('form'))render()},err=>{if(token!==alive)return;el('p','Kalender nicht verfügbar: '+err.code)});
+}
+
+function exportICS(items){
+ const esc=v=>String(v||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+ const day=v=>v.replace(/-/g,'');
+ const stamp=(d,t)=>{const parts=d.split('-').map(Number),time=t.split(':').map(Number);const x=new Date(Date.UTC(parts[0],parts[1]-1,parts[2],time[0],time[1]));return x.toISOString().replace(/[-:]/g,'').slice(0,15)};
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Violets//Backstage//DE','CALSCALE:GREGORIAN'];
+ for(const e of items){lines.push('BEGIN:VEVENT','UID:'+e.id+'@violets-backstage','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'SUMMARY:'+esc(e.title),'LOCATION:'+esc(e.location),'DESCRIPTION:'+esc(e.notes),'CATEGORIES:'+esc(types[e.type]));if(e.allDay){lines.push('DTSTART;VALUE=DATE:'+day(e.date),'DTEND;VALUE=DATE:'+day(plus(e.endDate||e.date,1)))}else{lines.push('DTSTART:'+stamp(e.date,e.start));if(e.end)lines.push('DTEND:'+stamp(e.endDate||e.date,e.end))}lines.push('END:VEVENT')}
+ lines.push('END:VCALENDAR');const fold=line=>{let out='',n=0;for(const c of line){const size=new TextEncoder().encode(c).length;if(n+size>75){out+='\r\n ';n=1}out+=c;n+=size}return out};const url=URL.createObjectURL(new Blob([lines.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='violets-backstage.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
