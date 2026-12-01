@@ -1,3 +1,4 @@
+import {showRehearsal,closeRehearsal} from "./rehearsal.js";
 import {showCalendar,closeCalendar} from "./calendar.js";
 import {showAdmin} from "./admin.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -26,10 +27,10 @@ window.renderDashboard=()=>{
  };
  root.textContent='Termine werden geladen …';const listen=(name,assign)=>onSnapshot(collection(db,name),snap=>{assign(snap.docs.map(d=>({...d.data(),id:d.id})));ready.add(name);failed.delete(name);draw()},()=>{failed.add(name);draw()});const stops=[listen('calendar',v=>events=v),listen('users',v=>members=v.filter(m=>m.active===true)),listen('attendance',v=>responses=v)];dashboardStop=()=>stops.forEach(stop=>stop());dashboardTimer=setInterval(draw,60000);
 };
-window.closeBandCalendar=closeCalendar;
+window.closeBandCalendar=()=>{closeCalendar();closeRehearsal()};window.renderRehearsal=()=>{if(session)showRehearsal(document.querySelector('#app'),db,session.user)};
 window.renderBandCalendar=()=>{if(session)showCalendar(document.querySelector('#app'),db,session.user)};
 window.renderMemberProfile=()=>{if(session)showAdmin(document.querySelector('#app'),db,session.user,session.profile);};
-function lock(){window.closeDashboard();closeCalendar();session=null; if(typeof go==='function')go('home');shell.hidden=true;gate.hidden=false;form.hidden=true;reg.hidden=true;verify.hidden=true;pending.hidden=true;account.textContent='';}
+function lock(){window.closeDashboard();closeCalendar();closeRehearsal();session=null; if(typeof go==='function')go('home');shell.hidden=true;gate.hidden=false;form.hidden=true;reg.hidden=true;verify.hidden=true;pending.hidden=true;account.textContent='';}
 function message(s){status.textContent=s;}
 function error(e){message(({ 'auth/invalid-credential':'E-Mail oder Passwort stimmt nicht.','auth/popup-closed-by-user':'Anmeldung abgebrochen.','auth/unauthorized-domain':'Diese Domain ist noch nicht autorisiert.','auth/account-exists-with-different-credential':'Bitte mit der bisherigen Anmeldemethode anmelden.','auth/too-many-requests':'Bitte später erneut versuchen.'})[e.code]||'Anmeldung oder Anfrage fehlgeschlagen. Bitte erneut versuchen.');}
 async function run(fn){try{message('');await fn()}catch(e){error(e)}}
