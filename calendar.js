@@ -6,7 +6,7 @@ export function closeCalendar(){stop();stop=()=>{}}
 export function showCalendar(root,db,user){
  closeCalendar();events=[];
  const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};
- function render(){
+ function render(){window.backWithin=null;
  root.replaceChildren();el('h2','Bandkalender');
  const bar=el('div','');bar.className='month';
  const prev=el('button','‹',bar);prev.onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);render()};
@@ -21,7 +21,7 @@ export function showCalendar(root,db,user){
  if(!visible.length)el('p','Keine Termine vorhanden.');
  for(const e of visible){const card=el('section','');card.className='panel';el('h3',e.title,card);el('p',(types[e.type]||'Termin')+' · '+e.date.split('-').reverse().join('.')+' · '+e.start+(e.end?' – '+e.end:''),card);if(e.location)el('p',e.location,card);if(e.notes)el('p',e.notes,card);const edit=el('button','Bearbeiten',card);edit.onclick=()=>editor(e);const del=el('button','Löschen',card);del.onclick=async()=>{if(confirm('Termin wirklich löschen?'))try{await deleteDoc(doc(db,'calendar',e.id))}catch(err){alert('Löschen fehlgeschlagen: '+err.code)}}}
  }
- function editor(e={}){
+ function editor(e={}){window.backWithin=()=>{if(confirm('Terminbearbeitung verlassen? Nicht gespeicherte Änderungen gehen verloren.'))render()};
  root.replaceChildren();el('h2',e.id?'Termin bearbeiten':'Neuer Termin');const f=el('form','');f.className='panel';
  const field=(label,key,type='text',required=false)=>{const l=el('label',label,f);const n=el('input','',l);n.style.cssText='display:block;width:95%;margin:6px 0 14px';n.type=type;n.required=required;n.value=e[key]||'';return n};
  const title=field('Titel','title','text',true);title.maxLength=120;
