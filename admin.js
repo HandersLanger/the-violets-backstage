@@ -2,8 +2,8 @@ import {collection,doc,getDoc,getDocs,setDoc,updateDoc,writeBatch,deleteDoc} fro
 const roles={admin:"Administrator",finance:"Money Talks",rent:"Rent Check",member:"Bandmitglied"};
 const presets=[["Jessy","Gesang","finance"],["Stefan","Gitarre","rent"],["Morske","Schlagzeug","member"]];
 export async function showAdmin(root,db,user,profile){
- const overview=()=>{root.replaceChildren();const h=document.createElement("h2");h.textContent="Profil";root.append(h);const p=document.createElement("p");p.textContent=(profile.name||user.email)+" · "+roles[profile.role];root.append(p);if(profile.role==="admin"){const b=document.createElement("button");b.textContent="Backstage Administration öffnen";b.onclick=()=>open();root.append(b)}};
- const open=async(section="menu")=>{
+ const overview=()=>{window.backWithin=null;root.replaceChildren();const h=document.createElement("h2");h.textContent="Profil";root.append(h);const p=document.createElement("p");p.textContent=(profile.name||user.email)+" · "+roles[profile.role];root.append(p);if(profile.role==="admin"){const b=document.createElement("button");b.textContent="Backstage Administration öffnen";b.onclick=()=>open();root.append(b)}};
+ const open=async(section="menu")=>{window.backWithin=section==="menu"?overview:()=>open();
  root.replaceChildren();
  const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;parent.append(n);return n};
  el("h2","Profil");el("p",(profile.name||user.email)+" · "+roles[profile.role]);
