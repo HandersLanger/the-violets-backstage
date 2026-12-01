@@ -1,4 +1,4 @@
-import {showMission,closeMission} from "./mission.js";
+import {showMission,closeMission} from "./mission.js?v=category2";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js";
 import {showCalendar,closeCalendar} from "./calendar.js";
 import {showAdmin} from "./admin.js";
