@@ -1,3 +1,4 @@
+import {showCalendar,closeCalendar} from "./calendar.js";
 import {showAdmin} from "./admin.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,sendEmailVerification,reload,getIdToken,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -8,8 +9,10 @@ const gate=document.querySelector('#gate'), shell=document.querySelector('#shell
 const reg=document.querySelector('#register-form'),verify=document.querySelector('#verify-actions');let registering=false;
 let unsubscribe=()=>{},generation=0,session=null;
 async function requestAccess(user,current){if(!user.emailVerified)return;try{await setDoc(doc(db,'accessRequests',user.uid),{name:(user.displayName||'').slice(0,120),email:user.email||'',createdAt:serverTimestamp()});if(current===generation&&!session)message('Deine Anmeldeanfrage wurde gesendet. Bitte warte auf die Freigabe.');}catch(e){if(current===generation&&!session)message('Dein Konto ist noch nicht freigegeben. Bitte wende dich an den Administrator.');}}
+window.closeBandCalendar=closeCalendar;
+window.renderBandCalendar=()=>{if(session)showCalendar(document.querySelector('#app'),db,session.user)};
 window.renderMemberProfile=()=>{if(session)showAdmin(document.querySelector('#app'),db,session.user,session.profile);};
-function lock(){session=null; if(typeof go==='function')go('home');shell.hidden=true;gate.hidden=false;form.hidden=true;reg.hidden=true;verify.hidden=true;pending.hidden=true;account.textContent='';}
+function lock(){closeCalendar();session=null; if(typeof go==='function')go('home');shell.hidden=true;gate.hidden=false;form.hidden=true;reg.hidden=true;verify.hidden=true;pending.hidden=true;account.textContent='';}
 function message(s){status.textContent=s;}
 function error(e){message(({ 'auth/invalid-credential':'E-Mail oder Passwort stimmt nicht.','auth/popup-closed-by-user':'Anmeldung abgebrochen.','auth/unauthorized-domain':'Diese Domain ist noch nicht autorisiert.','auth/account-exists-with-different-credential':'Bitte mit der bisherigen Anmeldemethode anmelden.','auth/too-many-requests':'Bitte später erneut versuchen.'})[e.code]||'Anmeldung oder Anfrage fehlgeschlagen. Bitte erneut versuchen.');}
 async function run(fn){try{message('');await fn()}catch(e){error(e)}}
