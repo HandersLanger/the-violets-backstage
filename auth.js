@@ -1,5 +1,5 @@
 import {showVault,closeVault} from "./vault.js?v=breadcrumb2";
-import {showBoard,closeBoard} from "./blackboard.js";
+import {showBoard,closeBoard} from "./blackboard.js?v=toggle2";
 import {showMission,closeMission} from "./mission.js?v=vault1";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js";
 import {showCalendar,closeCalendar} from "./calendar.js";
