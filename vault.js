@@ -12,12 +12,24 @@ export function showVault(root,user,profile){
  function home(){if(!alive())return;state.stopPlayer?.();state.category=null;state.folder=null;window.backWithin=null;root.replaceChildren();el("h2","The Vault");for(const [id,label] of cats){const p=el("section","");p.className="panel vault-tile";btn(({studio:"♫",media:"▧",documents:"▤"}[id])+"  "+label,p,()=>open(id))}}
  async function open(category,folder=null){if(!alive()||state.busy)return;state.stopPlayer?.();state.category=category;state.folder=folder;state.query="";root.replaceChildren();window.backWithin=()=>{if(!state.busy){if(folder)open(category,state.folders.find(f=>f.id===folder)?.parent_id??null);else home()}};el("h2",cats.find(x=>x[0]===category)[1]);const p=el("section","");p.className="panel vault-tools";const crumbs=el("div","",p);crumbs.className="vault-crumbs";const create=btn("＋ Neuer Ordner",p,async()=>{const name=prompt("Ordnername");if(!name?.trim())return;try{await api("/folders","POST",{category,parent_id:folder,name});await load()}catch(e){status.textContent=e.message}});const input=el("input","",p);input.type="file";input.multiple=true;input.className="vault-file-input";input.setAttribute("aria-label","Dateien auswählen");const upload=btn("↑ Hochladen",p,()=>uploadAll());upload.classList.add("vault-upload");const status=el("p","",p);status.setAttribute("role","status");const progress=el("progress","",p);progress.max=100;progress.value=0;progress.hidden=true;const search=el("input","",p);search.type="search";search.placeholder="Dateien und Ordner suchen";const refresh=btn("Aktualisieren",p,load);const player=el("section","",root);player.className="panel vault-player";player.hidden=true;
  const now=el("strong","",player);const controls=el("div","",player);controls.className="vault-player-controls";
- const audio=el("audio","",player);audio.controls=true;audio.preload="metadata";
+ const audio=el("audio","",player);audio.controls=false;audio.hidden=true;audio.preload="metadata";
+ const timeline=el("div","",player);timeline.className="vault-timeline";player.insertBefore(timeline,controls);
+ const seek=el("input","",timeline);seek.type="range";seek.min=0;seek.max=1000;seek.value=0;seek.disabled=true;seek.setAttribute("aria-label","Wiedergabeposition");
+ const times=el("div","",timeline);times.className="vault-times";const elapsed=el("span","0:00",times),duration=el("span","0:00",times);
+ const transport=el("div","",player);transport.className="vault-transport";player.insertBefore(transport,controls);
+ const toggle=btn("▶ Play",transport,async()=>{if(!audio.getAttribute("src"))return;if(audio.paused){try{await audio.play()}catch(e){message.textContent="Wiedergabe fehlgeschlagen: "+e.message}}else audio.pause()});toggle.classList.add("vault-main-play");toggle.disabled=true;
+ const halt=btn("■ Stopp",transport,()=>{audio.pause();if(audio.readyState)audio.currentTime=0;sync()});halt.disabled=true;
+ const volumeRow=el("label","Lautstärke ",player);volumeRow.className="vault-volume";const volume=el("input","",volumeRow);volume.type="range";volume.min=0;volume.max=100;volume.value=100;volume.setAttribute("aria-label","Lautstärke");volume.oninput=()=>audio.volume=Number(volume.value)/100;
+ const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
+ function sync(){const valid=Number.isFinite(audio.duration)&&audio.duration>0;seek.disabled=!valid;toggle.disabled=halt.disabled=!audio.getAttribute("src")||!audio.readyState;seek.value=valid?Math.round(audio.currentTime/audio.duration*1000):0;seek.style.setProperty("--played",Number(seek.value)/10+"%");elapsed.textContent=fmt(audio.currentTime);duration.textContent=fmt(audio.duration);toggle.textContent=audio.paused?"▶ Play":"Ⅱ Pause"}
+ seek.oninput=()=>{if(Number.isFinite(audio.duration)){audio.currentTime=Number(seek.value)/1000*audio.duration;sync()}};
+ for(const event of ["loadedmetadata","durationchange","timeupdate","play","pause","ended","emptied","canplay"])audio.addEventListener(event,sync);
+ 
  const message=el("small","",player);message.setAttribute("role","status");
  let objectUrl=null,controller=null,sequence=0,current=null;
  const playable=f=>/^audio\//i.test(f.content_type||"")||/\.(mp3|wav|m4a|aac|ogg|opus|flac|aiff|aif)$/i.test(f.filename);
  const queue=()=>state.files.filter(f=>(f.folder_id??null)===folder&&playable(f));
- function stop(){sequence++;controller?.abort();controller=null;audio.pause();audio.removeAttribute("src");audio.load();if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;current=null;player.hidden=true}
+ function stop(){sequence++;controller?.abort();controller=null;audio.pause();audio.removeAttribute("src");audio.load();if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;current=null;player.hidden=true;sync()}
  state.stopPlayer=stop;
  function step(delta){const q=queue(),i=q.findIndex(f=>f.id===current?.id);if(i+delta>=0&&i+delta<q.length)play(q[i+delta])}
  btn("⏮ Zurück",controls,()=>step(-1));btn("−10 s",controls,()=>{audio.currentTime=Math.max(0,audio.currentTime-10)});btn("+10 s",controls,()=>{if(Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,audio.currentTime+10)});btn("Weiter ⏭",controls,()=>step(1));btn("Schließen",controls,stop);
