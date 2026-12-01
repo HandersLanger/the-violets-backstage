@@ -4,3 +4,20 @@
 .vault-player[hidden]{display:none!important}.vault-player{background:linear-gradient(135deg,#48264c,#28132b);border:1px solid #99518e;padding:16px!important;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}.vault-player strong{color:#f4ead8}.vault-player audio{width:100%;max-width:100%;color-scheme:dark}.vault-player-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vault-player-controls label{font-size:.85rem;color:#e4d3e6}.vault-player small{color:#e4d3e6}.vault-row .vault-play{background:#b6a62e;color:#211020;font-weight:600}
 
 .vault-player audio[hidden]{display:none!important}.vault-timeline{padding:10px 0 0}.vault-player input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:8px;min-height:0;padding:0;border:0;border-radius:20px;background:#75427c;accent-color:#b6a62e;cursor:pointer}.vault-timeline input[type=range]{background:linear-gradient(to right,#b6a62e 0%,#b6a62e var(--played,0%),#75427c var(--played,0%),#75427c 100%)}.vault-player input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#e2c76a;border:2px solid #351639}.vault-player input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#e2c76a;border:2px solid #351639}.vault-times{display:flex;justify-content:space-between;font-size:.85rem;color:#e4d3e6;font-variant-numeric:tabular-nums;margin-top:12px}.vault-transport{display:flex;justify-content:center;gap:12px}.vault-transport .vault-btn{font-size:1.15rem;font-weight:bold;min-height:60px;min-width:110px;padding:14px 20px!important}.vault-transport .vault-main-play{background:#b6a62e;color:#211020;border-color:#b6a62e!important}.vault-transport button:disabled{opacity:.5}.vault-player-controls{justify-content:center}.vault-volume{display:flex;align-items:center;gap:12px;font-size:.85rem;color:#e4d3e6}.vault-volume input[type=range]{max-width:180px}.vault-player input:focus-visible,.vault-player button:focus-visible{outline:2px solid #e2c76a;outline-offset:4px}
+
+/* Studio task dialog – Backstage form */
+#app dialog.vault-task-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:85vh;max-height:85dvh;overflow:auto;padding:20px;background:linear-gradient(145deg,#48264c,#28132b);color-scheme:dark;box-shadow:0 12px 40px #0008}
+.vault-task-dialog h3{margin:0 0 10px;color:#f4ead8}
+.vault-task-dialog>p{margin:0 0 18px;padding:10px 12px;border:1px solid #87538d;border-radius:9px;color:#e2c76a;overflow-wrap:anywhere;background:#351639}
+.vault-task-dialog form{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:0}
+.vault-task-dialog form>label{display:flex;flex-direction:column;align-items:stretch;gap:6px;color:#e4d3e6;font-size:.9rem;font-weight:600;min-width:0;margin:0}
+#app .vault-task-dialog form :is(input,textarea,select){box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;margin:0;padding:11px 12px;min-height:44px;background:#351639;color:#f4ead8;border:1px solid #87538d;border-radius:9px;font:inherit;font-weight:400}
+#app .vault-task-dialog textarea{min-height:110px;resize:vertical;line-height:1.5}
+#app .vault-task-dialog select{appearance:auto}
+#app .vault-task-dialog :is(input,textarea,select,button):focus-visible{outline:2px solid #e2c76a;outline-offset:2px}
+.vault-task-dialog form>p{margin:0;color:#e4d3e6;overflow-wrap:anywhere}
+.vault-task-dialog form>p:empty{display:none}
+#app .vault-task-dialog form>button{width:100%;box-sizing:border-box;min-height:44px;margin:0}
+#app .vault-task-dialog button[type=submit]{background:#b6a62e;color:#211020;border:1px solid #b6a62e;border-radius:10px;font-weight:700;padding:12px}
+#app .vault-task-dialog button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:520px){#app dialog.vault-task-dialog{padding:15px}}
