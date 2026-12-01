@@ -2,11 +2,13 @@ import {collection,doc,getDoc,getDocs,setDoc,updateDoc} from "https://www.gstati
 const roles={admin:"Administrator",finance:"Money Talks",rent:"Rent Check",member:"Bandmitglied"};
 const presets=[["Jessy","Gesang","finance"],["Stefan","Gitarre","rent"],["Morske","Schlagzeug","member"]];
 export async function showAdmin(root,db,user,profile){
+ const overview=()=>{root.replaceChildren();const h=document.createElement("h2");h.textContent="Profil";root.append(h);const p=document.createElement("p");p.textContent=(profile.name||user.email)+" · "+roles[profile.role];root.append(p);if(profile.role==="admin"){const b=document.createElement("button");b.textContent="Backstage Administration öffnen";b.onclick=()=>open();root.append(b)}};
+ const open=async()=>{
  root.replaceChildren();
  const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;parent.append(n);return n};
  el("h2","Profil");el("p",(profile.name||user.email)+" · "+roles[profile.role]);
  if(profile.role!=="admin")return;
- el("h3","Backstage Administration");
+ el("h3","Backstage Administration");const back=el("button","← Zurück zum Profil");back.onclick=overview;
  const status=el("p","",root);status.setAttribute("role","status");
  const list=el("div","");const form=el("form","");form.className="panel";
  el("h3","Mitglied freischalten",form);
@@ -21,4 +23,6 @@ export async function showAdmin(root,db,user,profile){
  async function act(button,fn){button.disabled=true;try{await fn();status.textContent="Änderung gespeichert.";await refresh()}catch(e){status.textContent="Fehler: "+(e.code||e.message)}finally{button.disabled=false}}
  form.onsubmit=e=>{e.preventDefault();act(submit,async()=>{const id=uid.value.trim();if(!id||id.includes("/")||!name.value.trim()||!instrument.value.trim())throw Error("Ungültige Eingabe.");const ref=doc(db,"users",id);if((await getDoc(ref)).exists())throw Error("Profil existiert bereits.");await setDoc(ref,{name:name.value.trim(),instrument:instrument.value.trim(),role:role.value,active:true});form.reset()})};
  try{await refresh()}catch(e){status.textContent="Mitglieder konnten nicht geladen werden: "+(e.code||e.message)}
+};
+ overview();
 }
