@@ -1,4 +1,4 @@
-import {showGuest,closeGuest} from "./guest.js?v=1";
+import {showGuest,closeGuest} from "./guest.js?v=2";
 import {showRent,closeRent,rentOutstanding} from "./rent.js?v=9";
 import {showWiki,closeWiki} from "./wiki.js?v=clean16";
 import {showSocial,closeSocial} from "./social.js";
@@ -16,7 +16,7 @@ const auth=getAuth(firebase),db=getFirestore(firebase);
 const gate=document.querySelector('#gate'), shell=document.querySelector('#shell'), status=document.querySelector('#auth-status'), form=document.querySelector('#login-form'), pending=document.querySelector('#pending'), account=document.querySelector('#account'), email=document.querySelector('#email');
 const reg=document.querySelector('#register-form');let registering=false;
 let unsubscribe=()=>{},generation=0,session=null;
-window.isGuest=()=>session?.profile.role==='guest';window.renderGuest=(area,root)=>{if(window.isGuest()&&root)showGuest(root,db,area,session.profile)};
+window.isGuest=()=>session?.profile.role==='guest';window.renderGuest=(area,root)=>{if(window.isGuest()&&root)showGuest(root,db,area,session.profile,session.user)};
 const installSeen=new Set();
 function offerInstall(uid){
  const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
