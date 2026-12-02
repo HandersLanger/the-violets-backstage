@@ -1,4 +1,4 @@
-import {showRent,closeRent} from "./rent.js?v=7";
+import {showRent,closeRent} from "./rent.js?v=8";
 import {showWiki,closeWiki} from "./wiki.js?v=clean16";
 import {showSocial,closeSocial} from "./social.js";
 import {showVault,closeVault} from "./vault.js?v=grunge15";
