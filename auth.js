@@ -1,6 +1,6 @@
 import {showWiki,closeWiki} from "./wiki.js?v=7";
 import {showSocial,closeSocial} from "./social.js";
-import {showVault,closeVault} from "./vault.js?v=folders12";
+import {showVault,closeVault} from "./vault.js?v=style13";
 import {showBoard,closeBoard} from "./blackboard.js?v=toggle2";
 import {showMission,closeMission} from "./mission.js?v=vault1";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js";
