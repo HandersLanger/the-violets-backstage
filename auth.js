@@ -1,4 +1,4 @@
-import {showWiki,closeWiki} from "./wiki.js?v=6";
+import {showWiki,closeWiki} from "./wiki.js?v=7";
 import {showSocial,closeSocial} from "./social.js";
 import {showVault,closeVault} from "./vault.js?v=breadcrumb2";
 import {showBoard,closeBoard} from "./blackboard.js?v=toggle2";
