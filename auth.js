@@ -6,7 +6,7 @@ import {showBoard,closeBoard} from "./blackboard.js?v=toggle2";
 import {showMission,closeMission} from "./mission.js?v=vault1";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js";
 import {showCalendar,closeCalendar} from "./calendar.js";
-import {showAdmin} from "./admin.js";
+import {showAdmin} from "./admin.js?v=reject12";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,onSnapshot,setDoc,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
