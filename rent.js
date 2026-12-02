@@ -8,6 +8,7 @@ const euro=n=>(n/100).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
 const due=(l,m)=>{const s=Object.keys(l.rates||{}).filter(k=>k<=m).sort().at(-1);return s?l.rates[s]:0};
 const total=l=>Object.values(l.payments||{}).reduce((a,b)=>a+b,0);
 function debt(l,m){let n=0;for(let k=l.start;k&&k<=m;k=shift(k,1))n+=due(l,k);return n}
+export function rentOutstanding(l){return l?Math.max(0,debt(l,current())-total(l)):0}
 function allocation(l,m){return Math.min(due(l,m),Math.max(0,total(l)-debt(l,shift(m,-1))))}
 function status(l){let m=shift(l.start,-1),left=total(l);for(let i=0;i<1200;i++){const next=shift(m,1),d=due(l,next);if(left<d)break;left-=d;m=next;if(m>=shift(current(),120)&&d===0)break}return {safeThrough:m}}
 function paypal(v){if(!v)return "";const u=new URL(v.replace(/^https:\/\/www\.paypal\.com\/paypalme\//i,"https://paypal.me/"));if(u.protocol!=="https:"||!["paypal.me","www.paypal.me"].includes(u.hostname)||!/^\/[A-Za-z0-9._-]+\/?$/.test(u.pathname)||u.username||u.password)throw Error("Bitte einen gültigen PayPal.Me-Profillink eingeben.");return "https://paypal.me/"+u.pathname.split("/")[1]}
