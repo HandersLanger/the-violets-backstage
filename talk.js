@@ -4,7 +4,7 @@ export function closeTalk(){cleanup();cleanup=()=>{}}
 export function showTalk(db,user,profile){
  closeTalk();const guest=profile.role==='guest',shell=document.querySelector('#shell');const host=document.createElement('aside');host.id='backstage-talk';shell.append(host);
  const el=(tag,t,p=host)=>{const n=document.createElement(tag);n.textContent=t;p.append(n);return n};
- const online=el('div','Who’s making noise? …');online.className='talk-online';online.setAttribute('aria-live','polite');
+ const online=el('div','Who’s making noise? …');online.className='talk-online';document.querySelector('#account-bar').after(online);online.setAttribute('aria-live','polite');
  const toggle=el('button','💬 Backstage Talk');toggle.type='button';toggle.className='talk-toggle';toggle.setAttribute('aria-expanded','false');
  const panel=el('section','');panel.className='talk-panel';panel.hidden=true;
  const heading=el('h3','BACKSTAGE TALK',panel);const close=el('button','✕',heading);close.setAttribute('aria-label','Chat schließen');close.type='button';
@@ -18,5 +18,5 @@ export function showTalk(db,user,profile){
  const open=v=>{panel.hidden=!v;toggle.setAttribute('aria-expanded',String(v));if(v){unread=0;label();draw()}};toggle.onclick=()=>open(panel.hidden);close.onclick=()=>open(false);
  const stops=[onSnapshot(collection(db,'users'),s=>{people=new Map(s.docs.map(d=>[d.id,d.data()]));drawOnline();draw()},()=>{online.textContent='Online-Anzeige nicht verfügbar.'}),onSnapshot(collection(db,'presence'),s=>{presence=s.docs.map(d=>({...d.data(),id:d.id}));drawOnline()},()=>{online.textContent='Online-Anzeige nicht verfügbar.'}),onSnapshot(query(collection(db,'chatMessages'),orderBy('createdAt','desc'),limit(100)),s=>{rows=s.docs.map(d=>({...d.data(),id:d.id})).reverse();if(!initial&&panel.hidden)unread+=rows.filter(m=>!seen.has(m.id)&&m.uid!==user.uid).length;seen=new Set(rows.map(m=>m.id));initial=false;label();draw()},()=>{status.textContent='Chat noch nicht verfügbar – Firebase-Regeln prüfen.'})];
  const beat=()=>{if(alive&&document.visibilityState==='visible')setDoc(doc(db,'presence',user.uid),{lastSeen:serverTimestamp()}).catch(()=>{})};beat();const timer=setInterval(()=>{beat();drawOnline()},45000);document.addEventListener('visibilitychange',beat);
- cleanup=()=>{alive=false;clearInterval(timer);document.removeEventListener('visibilitychange',beat);stops.forEach(s=>s());host.remove()};
+ cleanup=()=>{alive=false;clearInterval(timer);document.removeEventListener('visibilitychange',beat);stops.forEach(s=>s());online.remove();host.remove()};
 }
