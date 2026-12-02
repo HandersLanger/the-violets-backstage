@@ -1,4 +1,4 @@
-import {showTalk,closeTalk} from "./talk.js?v=1";
+import {showTalk,closeTalk} from "./talk.js?v=2";
 import {showGuest,closeGuest} from "./guest.js?v=2";
 import {showRent,closeRent,rentOutstanding} from "./rent.js?v=9";
 import {showWiki,closeWiki} from "./wiki.js?v=clean16";
