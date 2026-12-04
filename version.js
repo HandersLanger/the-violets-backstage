@@ -1,5 +1,6 @@
-export const VERSION='V1.1.0.2';
+export const VERSION='V1.1.0.3';
 export const updates=[
+  ["V1.1.0.3","04.12.2026","Kalender Kachel-Feinschliff",["An- und abwählbare Kacheln für Wiederholung und Ganztägig; Stichpunktliste und breiter Hinzufügen-Button für Gesprächsthemen."]],
   ["V1.1.0.2","04.12.2026","Kalender Bedienungsfeinschliff",["Open End automatisch bei fehlender Endzeit; Wiederholung als Kontrollkästchen unter Enddatum; jährliche Terminserien."]],
   ["V1.1.0.1","04.12.2026","Kalender Design-Feinschliff",["Termin-Kachel mit Symbol und Untertitel, reduzierte Monatsnavigation ohne Ansichtsreiter, gestaltete Eingabefelder und zentrierte Datumsauswahl."]],
   ["V1.1.0.0","04.12.2026","Calendar Redesign",["Farbige Monatsübersicht, kompakte Terminliste mit Teilnahmestatus, Pop-up-Editor und Datumspfeile.","Integration der Probenagenda und Übernahme offener Gesprächsthemen; ICS-Export entfernt."]],
