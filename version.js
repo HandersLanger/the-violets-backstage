@@ -1,5 +1,6 @@
-export const VERSION='V1.0.1.2';
+export const VERSION='V1.0.1.3';
 export const updates=[
+  ["V1.0.1.3","04.12.2026","Update-Diagnose im Adminmenü",["Eigene Kachel für die Update-Diagnose; Versionshistorie und technische Kontrolle getrennt."]],
   ["V1.0.1.2","04.12.2026","Update-Optimierung",["Versionsprüfung alle 30 Sekunden bei sichtbarer App, bei Rückkehr und erneuter Internetverbindung.","Live-Diagnose unter dem Updateprotokoll mit manueller Prüfung und Fehlerstatus."]],
   ["V1.0.1.1","04.12.2026","Persönliche Dashboard-Begrüßung",["Alias oder Name und der passende Backstage-Titel ersetzen die allgemeine Rockstar-Begrüßung."]],
   ["V1.0.1.0","04.12.2026","Automatic Update System",["Automatische Versionsprüfung beim Start, alle fünf Minuten und bei Rückkehr zur App.","Netzwerkpriorisierter Service Worker und Update-Hinweis während der Nutzung."]],
