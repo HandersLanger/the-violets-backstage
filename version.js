@@ -1,5 +1,6 @@
-export const VERSION='V1.0.0.0';
+export const VERSION='V1.0.0.1';
 export const updates=[
+  ["V1.0.0.1","04.12.2026","Backstage-Pass",["Profil neu gestaltet: Alias, Name, Instrument und Berechtigungen als persönlicher Backstage-Pass.","Administrationskachel für Administratoren an den Anfang der Profilseite verschoben."]],
   [
     "V1.0.0.0",
     "04.12.2026",
