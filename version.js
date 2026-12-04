@@ -1,5 +1,6 @@
-export const VERSION='V1.0.0.4';
+export const VERSION='V1.0.0.5';
 export const updates=[
+  ["V1.0.0.5","04.12.2026","Flip-Pässe und Bandtitel",["Instrumentenspezifische Backstage-Titel: Queen of the Stage, Riff Riot, Low End Rebel, Groove Machine und Friend of the Band.","Mitgliederverwaltung mit animierter Kartenrückseite für Name, Instrument und Berechtigungen; Status und Rollen auf der Vorderseite; Verwaltungsaktionen darunter."]],
   ["V1.0.0.4","04.12.2026","Backstage-Pässe in der Mitgliederverwaltung",["Alle Mitgliederprofile zeigen den gemeinsamen Backstage-Pass mit App-Logo, Alias, Name und Instrumenten-Icon; administrative Angaben und Bearbeitung bleiben erhalten."]],
   ["V1.0.0.3","04.12.2026","Instrumenten-Icons",["Eigene senfgelb-violette SVG-Strichsymbole für Bass (4 Saiten), Gitarre (6 Saiten), Schlagzeug (2 Kessel, 2 Becken mit Ständern) und goldenes Mikrofon."]],
   ["V1.0.0.2","04.12.2026","Backstage-Pass – Punkrock-Design",["Originales App-Icon als Hintergrundmotiv, größerer Alias und Instrumentensymbol statt Rollen- und Instrumentenbeschriftungen."]],
