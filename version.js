@@ -1,8 +1,8 @@
-export const VERSION='V1.0.1.1';
+export const VERSION='V1.0.1.2';
 export const updates=[
+  ["V1.0.1.2","04.12.2026","Update-Optimierung",["Versionsprüfung alle 30 Sekunden bei sichtbarer App, bei Rückkehr und erneuter Internetverbindung.","Live-Diagnose unter dem Updateprotokoll mit manueller Prüfung und Fehlerstatus."]],
   ["V1.0.1.1","04.12.2026","Persönliche Dashboard-Begrüßung",["Alias oder Name und der passende Backstage-Titel ersetzen die allgemeine Rockstar-Begrüßung."]],
   ["V1.0.1.0","04.12.2026","Automatic Update System",["Automatische Versionsprüfung beim Start, alle fünf Minuten und bei Rückkehr zur App.","Netzwerkpriorisierter Service Worker und Update-Hinweis während der Nutzung."]],
-  ["V1.0.0.8","04.12.2026","Automatic Update System",["Versionsprüfung beim Start, alle fünf Minuten und bei Rückkehr zur App; Update-Hinweis während der Nutzung; Service Worker bevorzugt aktuelle Netzwerkdateien und hält einen Offline-Fallback vor."]],
   ["V1.0.0.7","04.12.2026","Scanner-Feinschliff",["Startabdeckung verhindert Aufblitzen des Loginformulars bei gespeicherter Anmeldung; Scan auf rund fünf Sekunden verlängert."]],
   ["V1.0.0.6","04.12.2026","Backstage Access Scanner",["Animierter persönlicher Backstage-Pass beim Login mit Scanlinie und grüner Zugangsbestätigung nach serverseitiger Prüfung; separate Anzeigen für ausstehende oder verweigerte Freigaben."]],
   ["V1.0.0.5","04.12.2026","Flip-Pässe und Bandtitel",["Instrumentenspezifische Backstage-Titel: Queen of the Stage, Riff Riot, Low End Rebel, Groove Machine und Friend of the Band.","Mitgliederverwaltung mit animierter Kartenrückseite für Name, Instrument und Berechtigungen; Status und Rollen auf der Vorderseite; Verwaltungsaktionen darunter."]],
