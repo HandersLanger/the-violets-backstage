@@ -1,5 +1,6 @@
-export const VERSION='V1.0.0.2';
+export const VERSION='V1.0.0.3';
 export const updates=[
+  ["V1.0.0.3","04.12.2026","Instrumenten-Icons",["Eigene senfgelb-violette SVG-Strichsymbole für Bass (4 Saiten), Gitarre (6 Saiten), Schlagzeug (2 Kessel, 2 Becken mit Ständern) und goldenes Mikrofon."]],
   ["V1.0.0.2","04.12.2026","Backstage-Pass – Punkrock-Design",["Originales App-Icon als Hintergrundmotiv, größerer Alias und Instrumentensymbol statt Rollen- und Instrumentenbeschriftungen."]],
   ["V1.0.0.1","04.12.2026","Backstage-Pass",["Profil neu gestaltet: Alias, Name, Instrument und Berechtigungen als persönlicher Backstage-Pass.","Administrationskachel für Administratoren an den Anfang der Profilseite verschoben."]],
   [
