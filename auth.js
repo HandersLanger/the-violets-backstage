@@ -1,4 +1,4 @@
-import {startScanner,scanPass,scannerResult,clearScanner} from './scanner.js?v=2';
+import {startScanner,scanPass,scannerResult,clearScanner} from './scanner.js?v=3';
 import {showNews,closeNews} from "./news.js?v=3";
 import {showTalk,closeTalk} from "./talk.js?v=1.0.0.0";
 import {showGuest,closeGuest} from "./guest.js?v=2";
@@ -10,7 +10,7 @@ import {showBoard,closeBoard} from "./blackboard.js?v=news3";
 import {showMission,closeMission} from "./mission.js?v=news3";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=27";
 import {showCalendar,closeCalendar} from "./calendar.js?v=28";
-import {showAdmin} from "./admin.js?v=1.0.1.0";
+import {showAdmin,instrumentTitle} from "./admin.js?v=1.0.1.1";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,onSnapshot,getDoc,setDoc,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -44,7 +44,7 @@ async function requestAccess(user,current){try{const rejection=await getDoc(doc(
 let dashboardStop=()=>{},dashboardTimer=null;
 window.closeDashboard=()=>{dashboardStop();dashboardStop=()=>{};clearInterval(dashboardTimer);dashboardTimer=null};
 window.renderDashboard=()=>{
- window.closeDashboard();const root=document.querySelector('#dashboard');if(!session||!root)return;if(window.isGuest()){window.renderGuest('home',root);return}
+ window.closeDashboard();const root=document.querySelector('#dashboard');if(!session||!root)return;const greeting=document.querySelector('#dashboard-greeting'),subtitle=document.querySelector('#dashboard-title');if(greeting)greeting.textContent='Hey '+(session.profile.alias||session.profile.name||session.user.displayName||'Bandmitglied')+'! 🤘';if(subtitle)subtitle.textContent='★ '+instrumentTitle(session.profile);if(window.isGuest()){window.renderGuest('home',root);return}
  const uid=session.user.uid;const submitting=new Set(),voteErrors=new Map(),deferred=new Set();let proposing=false,proposalError='';let accessRequests=[],rentLedger=null,boardNotes=[],boardVotes=[],tasks=[],availability=[],events=[],members=[],responses=[],ready=new Set(),failed=new Set();const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};
  const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const types={gig:'Konzert',rehearsal:'Probe',studio:'Studio',other:'Sonstiges'};
