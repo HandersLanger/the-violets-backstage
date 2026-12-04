@@ -1,5 +1,6 @@
-export const VERSION='V1.0.0.1';
+export const VERSION='V1.0.0.2';
 export const updates=[
+  ["V1.0.0.2","04.12.2026","Backstage-Pass – Punkrock-Design",["Originales App-Icon als Hintergrundmotiv, größerer Alias und Instrumentensymbol statt Rollen- und Instrumentenbeschriftungen."]],
   ["V1.0.0.1","04.12.2026","Backstage-Pass",["Profil neu gestaltet: Alias, Name, Instrument und Berechtigungen als persönlicher Backstage-Pass.","Administrationskachel für Administratoren an den Anfang der Profilseite verschoben."]],
   [
     "V1.0.0.0",
