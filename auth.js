@@ -1,7 +1,7 @@
 import {openAgenda,agendaPanel,carryAgenda,rehearsalActive} from './agenda.js?v=1.1.0.0';
-import {startScanner,scanPass,scannerResult,clearScanner} from './scanner.js?v=9';
+import {startScanner,scanPass,scannerResult,clearScanner} from './scanner.js?v=10';
 import {showNews,closeNews} from "./news.js?v=3";
-import {showTalk,closeTalk} from "./talk.js?v=1.0.0.0";
+import {showTalk,closeTalk} from "./talk.js?v=1.1.0.4";
 import {showGuest,closeGuest} from "./guest.js?v=2";
 import {showRent,closeRent,rentOutstanding} from "./rent.js?v=9";
 import {showWiki,closeWiki} from "./wiki.js?v=news3";
@@ -11,10 +11,10 @@ import {showBoard,closeBoard} from "./blackboard.js?v=news3";
 import {showMission,closeMission} from "./mission.js?v=news3";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=27";
 import {showCalendar,closeCalendar} from "./calendar.js?v=1.1.0.3";
-import {showAdmin,instrumentTitle} from "./admin.js?v=1.1.0.3";
+import {showAdmin,instrumentTitle} from "./admin.js?v=1.1.0.4";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,doc,onSnapshot,getDoc,setDoc,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,signOut,deleteUser,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,doc,onSnapshot,getDoc,getDocs,deleteDoc,setDoc,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const firebase=initializeApp({apiKey:"AIzaSyCyHqmIhZc6sGNsj1dxPxyCd-SCQ5Dlb_0",authDomain:"the-violets-backstage.firebaseapp.com",projectId:"the-violets-backstage",storageBucket:"the-violets-backstage.firebasestorage.app",messagingSenderId:"867011817372",appId:"1:867011817372:web:648731db6dccb9fc27e259"});
 const auth=getAuth(firebase),db=getFirestore(firebase);
 const gate=document.querySelector('#gate'), shell=document.querySelector('#shell'), status=document.querySelector('#auth-status'), form=document.querySelector('#login-form'), pending=document.querySelector('#pending'), account=document.querySelector('#account'), email=document.querySelector('#email');
@@ -71,6 +71,8 @@ window.renderDashboard=()=>{
 };
 let pendingVaultTarget=null;window.openVaultRecording=(id,time)=>{pendingVaultTarget={id,time};go("vault")};window.renderVault=()=>{const target=pendingVaultTarget;pendingVaultTarget=null;if(session)showVault(document.querySelector("#app"),session.user,session.profile,db,target)};window.renderSocial=()=>{if(session)showSocial(document.querySelector('#app'),db,session.user,session.profile)};window.renderSongbook=()=>{if(session)showWiki(document.querySelector('#app'),db,session.user,session.profile,'songbook')};window.renderWiki=()=>{if(session)showWiki(document.querySelector('#app'),db,session.user,session.profile)};window.renderFinance=()=>{if(session)showRent(document.querySelector('#app'),db,session.user,session.profile,'finance')};window.renderFinance=()=>{if(session)showRent(document.querySelector('#app'),db,session.user,session.profile,'finance')};window.renderRent=()=>{if(session)showRent(document.querySelector('#app'),db,session.user,session.profile)};window.closeBandCalendar=()=>{closeGuest();closeRent();closeWiki();closeSocial();closeVault();closeCalendar();closeRehearsal();closeMission();closeBoard()};window.renderBoard=()=>{if(session)showBoard(document.querySelector('#app'),db,session.user,session.profile)};window.renderMission=()=>{if(session)showMission(document.querySelector('#app'),db,session.user)};window.renderRehearsal=()=>{if(session)showRehearsal(document.querySelector('#app'),db,session.user)};
 window.renderBandCalendar=()=>{if(session)showCalendar(document.querySelector('#app'),db,session.user)};
+window.profileLogout=()=>signOut(auth);
+window.profileDelete=async()=>{const current=session;if(!current||auth.currentUser?.uid!==current.user.uid)throw Error('Bitte erneut anmelden.');const token=await current.user.getIdTokenResult();if(Date.now()-Date.parse(token.authTime)>240000)throw Error('Bitte abmelden und erneut anmelden, bevor du dein Profil löschst.');if(current.profile.role==='admin'){const users=await getDocs(collection(db,'users'));if(!users.docs.some(d=>d.id!==current.user.uid&&d.data().active===true&&d.data().role==='admin'))throw Error('Der letzte aktive Administrator kann sein Profil nicht löschen. Bitte zuerst einen weiteren Administrator ernennen.')}await deleteDoc(doc(db,'users',current.user.uid));try{await deleteUser(current.user)}catch(e){await signOut(auth).catch(()=>{});throw Error('Profil entfernt, Login-Konto konnte nicht gelöscht werden. Bitte Administrator kontaktieren: '+(e.code||e.message))}};
 window.renderMemberProfile=()=>{if(session)showAdmin(document.querySelector('#app'),db,session.user,session.profile);};
 function lock(){document.querySelector('#rehearsal-agenda-dialog')?.close();clearScanner();closeNews();closeTalk();closeGuest();document.querySelector('#install-welcome')?.close();closeRent();closeWiki();closeSocial();closeVault();window.closeDashboard();closeCalendar();closeRehearsal();closeMission();closeBoard();session=null; if(typeof go==='function')go('home');shell.hidden=true;gate.hidden=false;form.hidden=true;reg.hidden=true;pending.hidden=true;account.textContent='';}
 function message(s){status.textContent=s;}
