@@ -4,7 +4,7 @@ export function closeTalk(){cleanup();cleanup=()=>{}}
 export function showTalk(db,user,profile){
  closeTalk();const guest=profile.role==='guest',shell=document.querySelector('#shell');const host=document.createElement('aside');host.id='backstage-talk';shell.append(host);
  const el=(tag,t,p=host)=>{const n=document.createElement(tag);n.textContent=t;p.append(n);return n};
- const online=el('div','Who’s making noise? …');online.className='talk-online';document.querySelector('#account-bar').after(online);online.setAttribute('aria-live','polite');
+ const online=el('div','Who’s making noise? …');online.className='talk-online';online.hidden=window.newsArea?.()!=='home';document.querySelector('#account-bar').after(online);online.setAttribute('aria-live','polite');
  const toggle=el('button','💬 Backstage Talk');toggle.type='button';toggle.className='talk-toggle';toggle.setAttribute('aria-expanded','false');
  const panel=el('section','');panel.className='talk-panel';panel.hidden=true;
  const heading=el('h3','BACKSTAGE TALK',panel);const close=el('button','✕',heading);close.setAttribute('aria-label','Chat schließen');close.type='button';
