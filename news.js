@@ -1,0 +1,18 @@
+import {collection,doc,onSnapshot,setDoc,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+let stop=()=>{};
+export function closeNews(){stop();stop=()=>{}}
+export function showNews(db,user,profile){
+ closeNews();if(profile.role==='guest')return;
+ const uid=user.uid, sources=new Map(), seen=new Set(), people=new Map(), pending=new Set();let ready=false,dead=false;
+ const specs=[['blackboard','board'],['boardComments','board'],['tasks','mission'],['projects','mission'],['wikiArticles','wiki'],['vaultNews','vault']];
+ const el=(tag,t,p)=>{const n=document.createElement(tag);n.textContent=t;p.append(n);return n};
+ function notices(){return [...sources.values()].flat().filter(n=>n.actor&&n.actor!==uid&&!seen.has(n.key)&&!pending.has(n.key)).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key))}
+ function paint(){if(dead||!ready)return;const all=notices(),area=window.newsArea?.(),root=document.querySelector('#app');if(!root)return;
+ for(const tile of root.querySelectorAll('.tile[data-news-area]')){const count=all.filter(n=>n.area===tile.dataset.newsArea).length;let badge=tile.querySelector('.news-badge');if(!count){badge?.remove();continue}if(!badge){badge=el('span','',tile);badge.className='news-badge';tile.style.position='relative';badge.style.cssText='position:absolute;right:8px;top:8px;background:#d9b83e;color:#211322;border-radius:20px;padding:3px 8px;font-weight:bold;z-index:2'}if(badge.textContent!==String(count))badge.textContent=count}
+ const rows=all.filter(n=>n.area===area),old=root.querySelector('#whats-new');if(!rows.length){old?.remove();return}const n=rows[0],signature=rows.map(x=>x.key).join('|');if(old?.dataset.signature===signature)return;old?.remove();const p=document.createElement('section');p.id='whats-new';p.dataset.signature=signature;p.className='panel';p.style.cssText='border:1px solid #d9b83e;padding:12px;margin:8px 0';root.prepend(p);el('h3',"🔔 What's new? · "+rows.length,p).style.color='#d9b83e';const jump=el('button',(people.get(n.actor)||'Bandmitglied')+' · '+n.label,p);jump.style.cssText='display:block;width:100%;text-align:left;white-space:normal';const mark=async list=>{for(const x of list)pending.add(x.key);paint();try{for(let i=0;i<list.length;i+=400){const batch=writeBatch(db);for(const x of list.slice(i,i+400))batch.set(doc(db,'newsRead',uid,'items',x.key),{readAt:serverTimestamp()});await batch.commit()}for(const x of list)seen.add(x.key);return true}catch(e){alert('Gelesen-Status konnte nicht gespeichert werden: '+e.code);return false}finally{for(const x of list)pending.delete(x.key);paint()}};
+ jump.onclick=async()=>{if(await mark([n]))window.newsJump?.(n)};el('button','🤘 Got it!',p).onclick=()=>mark([n]);el('button','Got all!',p).onclick=()=>mark(rows);
+ }
+ const stops=specs.map(([col,area])=>onSnapshot(collection(db,col),snap=>{sources.set(col,snap.docs.map(d=>{const x=d.data(),t=x.updatedAt||x.createdAt, time=t?.toMillis?.()||0,actor=x.updatedBy||x.createdBy||x.uid||x.actor;return {key:col+'_'+d.id+'_'+time,area,col,id:d.id,target:x.noteId||x.target||d.id,label:x.title||x.filename||x.name||x.body?.slice(0,120)||'Änderung',actor,time,done:x.done,category:x.category,folder:x.folder}}));paint()},()=>{}));
+ stops.push(onSnapshot(collection(db,'newsRead',uid,'items'),s=>{seen.clear();s.docs.forEach(d=>seen.add(d.id));ready=true;paint()},()=>{}),onSnapshot(collection(db,'users'),s=>{s.docs.forEach(d=>people.set(d.id,d.data().alias||d.data().name));paint()},()=>{}));
+ const observer=new MutationObserver(paint);observer.observe(document.querySelector('#app'),{childList:true,subtree:true});stop=()=>{dead=true;observer.disconnect();stops.forEach(s=>s());document.querySelector('#whats-new')?.remove()};
+}
