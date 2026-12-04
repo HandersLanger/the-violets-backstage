@@ -2,7 +2,7 @@ import {collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,serverTimestamp,wri
 let stop=()=>{}, month=new Date(), selected='', events=[], view='month', alive=0, stopMembers=()=>{},stopRSVP=()=>{};
 const types={rehearsal:'Probe',gig:'Konzert',studio:'Studio',other:'Sonstiges'};
 const dateKey=(y,m,d)=>[y,String(m+1).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
-const eventTitle=e=>{const category=types[e.type]||'Termin';const extra=String(e.extra??e.title??'').trim();return category+(extra&&extra.toLowerCase()!==category.toLowerCase()?' – '+extra:'')};
+const eventTitle=e=>{const category=types[e.type]||'Termin';const extra=String(e.extra??e.title??'').trim();if(e.type==='other')return extra.replace(/^Sonstiges\s*[-–—]\s*/i,'').trim()||category;return category+(extra&&extra.toLowerCase()!==category.toLowerCase()?' – '+extra:'')};
 const colors={rehearsal:'#e0bb32',gig:'#ef839e',studio:'#86c8f2',other:'#c5a5db'};
 const key=d=>dateKey(d.getFullYear(),d.getMonth(),d.getDate());
 const plus=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return key(d)};
