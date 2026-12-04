@@ -1,0 +1,56 @@
+export const VERSION='V1.0.0.0';
+export const updates=[
+  [
+    "V1.0.0.0",
+    "04.12.2026",
+    "Offizielle Basisversion",
+    [
+      "Persönlicher Nachrichten-Counter für Backstage Talk; eigene Nachrichten zählen nicht.",
+      "Versionsanzeige aus dem Dashboard entfernt; Updateprotokoll in der Administration eingeführt."
+    ]
+  ],
+  [
+    "Vor V1.0.0.0",
+    "Entwicklungsphase",
+    "Kalender & Probenplanung",
+    [
+      "Kalender mit Terminarten, Serien, Teilnahmeabfragen und persönlichen Countdowns.",
+      "Gemeinsame Probenverfügbarkeit, automatische Speicherung und Vorschläge für bestätigte Proben.",
+      "An- und Abwahl von Teilnahme und Zeitfenstern; kompakte Kachel für sonstige Termine."
+    ]
+  ],
+  [
+    "Vor V1.0.0.0",
+    "Entwicklungsphase",
+    "Organisation & Kommunikation",
+    [
+      "Mission Control mit Projekten, Aufgaben, Fristen und freiwilligen Aufgaben; Projektlöschung erhält Aufgaben.",
+      "Blackboard mit Notizen, Kommentaren, Reaktionen und Abstimmungen.",
+      "Persönliche What's-new-Hinweise mit Sprung zum Inhalt für Blackboard, Mission Control, Violetpedia und Vault.",
+      "Backstage Talk mit Live-Chat und Online-Anzeige.",
+      "Gemeinsame Probenagenda vorbereitet; Einbindung und Übertragungslogik noch zu testen bzw. abzuschließen."
+    ]
+  ],
+  [
+    "Vor V1.0.0.0",
+    "Entwicklungsphase",
+    "Musik & Dateien",
+    [
+      "The Vault mit Studio, Media, Dokumenten, Ordnern und Audio-Player.",
+      "Songbook mit Songdaten, Lyrics, Struktur und Verknüpfungen zu Vault-Aufnahmen.",
+      "Violetpedia mit Kategorien, Favoriten und Konzert-Meilensteinen.",
+      "Cloudflare-Speicheranbindung, Speicherverwaltung und Kostenschätzung."
+    ]
+  ],
+  [
+    "Vor V1.0.0.0",
+    "Entwicklungsphase",
+    "Konten, Finanzen & Bedienung",
+    [
+      "Firebase-Anmeldung, Freigabe durch Administrator, Rollen, Alias und persönliche Farben.",
+      "Gastmodus mit eingeschränkten Leseansichten.",
+      "Rent Check mit privaten Zahlungsdaten, Teilzahlungen, Guthaben und Dashboard-Erinnerung; Money Talks weiterhin vorgesehen.",
+      "Mobile Installation, Zurück-Navigation, kontextbezogene Hilfe und Punkrock-Design."
+    ]
+  ]
+];
