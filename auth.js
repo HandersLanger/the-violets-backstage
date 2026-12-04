@@ -1,5 +1,5 @@
 import {openAgenda,agendaPanel,carryAgenda,rehearsalActive} from './agenda.js?v=1.1.0.0';
-import {startScanner,scanPass,scannerResult,clearScanner} from './scanner.js?v=6';
+import {startScanner,scanPass,scannerResult,clearScanner} from './scanner.js?v=7';
 import {showNews,closeNews} from "./news.js?v=3";
 import {showTalk,closeTalk} from "./talk.js?v=1.0.0.0";
 import {showGuest,closeGuest} from "./guest.js?v=2";
@@ -10,8 +10,8 @@ import {showVault,closeVault} from "./vault.js?v=news3";
 import {showBoard,closeBoard} from "./blackboard.js?v=news3";
 import {showMission,closeMission} from "./mission.js?v=news3";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=27";
-import {showCalendar,closeCalendar} from "./calendar.js?v=1.1.0.0";
-import {showAdmin,instrumentTitle} from "./admin.js?v=1.1.0.0";
+import {showCalendar,closeCalendar} from "./calendar.js?v=1.1.0.1";
+import {showAdmin,instrumentTitle} from "./admin.js?v=1.1.0.1";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,onSnapshot,getDoc,setDoc,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
