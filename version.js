@@ -1,5 +1,6 @@
-export const VERSION='V1.0.1.3';
+export const VERSION='V1.1.0.0';
 export const updates=[
+  ["V1.1.0.0","04.12.2026","Calendar Redesign",["Farbige Monatsübersicht, kompakte Terminliste mit Teilnahmestatus, Pop-up-Editor und Datumspfeile.","Integration der Probenagenda und Übernahme offener Gesprächsthemen; ICS-Export entfernt."]],
   ["V1.0.1.3","04.12.2026","Update-Diagnose im Adminmenü",["Eigene Kachel für die Update-Diagnose; Versionshistorie und technische Kontrolle getrennt."]],
   ["V1.0.1.2","04.12.2026","Update-Optimierung",["Versionsprüfung alle 30 Sekunden bei sichtbarer App, bei Rückkehr und erneuter Internetverbindung.","Live-Diagnose unter dem Updateprotokoll mit manueller Prüfung und Fehlerstatus."]],
   ["V1.0.1.1","04.12.2026","Persönliche Dashboard-Begrüßung",["Alias oder Name und der passende Backstage-Titel ersetzen die allgemeine Rockstar-Begrüßung."]],
