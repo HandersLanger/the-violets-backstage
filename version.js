@@ -1,5 +1,6 @@
-export const VERSION='V1.2.2.1';
+export const VERSION='V1.2.2.2';
 export const updates=[
+["V1.2.2.2","05.12.2026","Blackboard Direktzugriff",["Zetteltyp sichtbar","Dashboard öffnet die konkrete Abstimmung"]],
 ["V1.2.2.1","05.12.2026","Blackboard Feinschliff",["Einzelne Abstimmungsoptionen","Kompakte Notizaktionen und überarbeitete Eingabemasken"]],
 ["V1.2.2.0","05.12.2026","The Blackboard Update",["Korkpinnwand mit persönlichen Notizzetteln","Neue Notiz- und Abstimmungsdialoge","Farbige Kommentare und Ergebnisbalken"]],
 ["V1.2.1.0","05.12.2026","The Jam Session Update",["Jam-Anfragen für verfügbare Mitglieder","Ab zwei Zusagen bestätigt","Persönliche Dashboard- und Kalendertermine"]],
