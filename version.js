@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.1';
+export const VERSION='V1.3.0.2';
 export const updates=[
+['V1.3.0.2','05.12.2026','Vault Upload',['Direkter Upload in jedem Vault-Ordner']],
 ['V1.3.0.1','05.12.2026','Blackboard Design',['Einheitliche Kacheln und SVG-Icons im Kalenderstil']],
 ['V1.3.0.0','05.12.2026','The Vault Update',['GET THIS HOT STUFF – Ordnerdownload','PUT IT ON PAPER – Lyrics-Editor','Songbook-Synchronisierung und Probenmodus']],
 ["V1.2.2.3","05.12.2026","Blackboard Punkrock Design",["Neue Aktionskacheln im Bandstil","Abstimmungsergebnisse direkt auf der Pinnwand","Einzeilige Antwortoptionen mit dynamischer Schriftgröße"]],
