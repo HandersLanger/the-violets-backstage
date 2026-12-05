@@ -1,5 +1,6 @@
-export const VERSION='V1.2.0.0';
+export const VERSION='V1.2.0.1';
 export const updates=[
+["V1.2.0.1","05.12.2026","Calendar Design Update",["Aufklappbare Veranstaltungskacheln","Farbige Symbole und übersichtliche Termindetails"]],
 ["V1.2.0.0","05.12.2026","The Rehearsal Update",["Neue Probenplanung und Kalenderkarten","Rehearsal Check mit vier Zusagen","Dashboard und Gesprächsagenda überarbeitet"]],
 ["V1.1.0.6","04.12.2026","Kompakter Dashboard-Header",["Persönliche Begrüßung mit V-Icon und Instrumentenlogo, Social-Links in derselben Zeile, reduzierte Abstände."]],
 ["V1.1.0.5","04.12.2026","Kalender Layoutkorrektur",["Wiederholungseinstellungen erscheinen zwischen Wiederholen und Ganztägig."]],
