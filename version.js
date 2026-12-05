@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.16';
+export const VERSION='V1.3.0.17';
 export const updates=[
+['V1.3.0.17','05.12.2026','Probenplanung Fix',['Gespeicherte Abstimmung beim Öffnen korrekt laden; Eingaben erst nach Datenabruf freigeben']],
 ['V1.3.0.16','05.12.2026','Kalenderlink Design',['Private URL ausblenden; Link verfügbar und Link kopiert als Status anzeigen']],
 ['V1.3.0.15','05.12.2026','Calendar Sync Diagnose',['Serverseitige Fehlerstufe im Kalender-Popup anzeigen']],
 ['V1.3.0.14','05.12.2026','Calendar Sync',['Persönliche Kalenderlinks und serverseitige Einstellungen']],
