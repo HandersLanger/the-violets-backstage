@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.7';
+export const VERSION='V1.3.0.8';
 export const updates=[
+['V1.3.0.8','05.12.2026','Songbook Lyrics',['Gemeinsame Lyrics-Papieransicht und Editor in Vault und Songbook']],
 ['V1.3.0.7','05.12.2026','Kompakte Jam Session',['Absagen oben rechts und reduzierte Abstände']],
 ['V1.3.0.6','05.12.2026','Jam Session Design',['Next Jam Session im Next Rehearsal Design']],
 ['V1.3.0.5','05.12.2026','Lyrics Layout',['Textfunktionen links, Aktionsicons rechts']],
