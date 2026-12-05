@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.6';
+export const VERSION='V1.3.0.7';
 export const updates=[
+['V1.3.0.7','05.12.2026','Kompakte Jam Session',['Absagen oben rechts und reduzierte Abstände']],
 ['V1.3.0.6','05.12.2026','Jam Session Design',['Next Jam Session im Next Rehearsal Design']],
 ['V1.3.0.5','05.12.2026','Lyrics Layout',['Textfunktionen links, Aktionsicons rechts']],
 ['V1.3.0.4','05.12.2026','Lyrics Design',['Senfgelbe SVG-Icons für TXT-Download, Bearbeiten und Löschen']],
