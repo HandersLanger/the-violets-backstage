@@ -1,7 +1,8 @@
 export const VERSION='V1.3.0.16';
 export const updates=[
-['V1.3.0.16','05.12.2026','Calendar Sync Diagnose',['Serverseitige Fehlerstufe im Kalender-Popup anzeigen']],
-['V1.3.0.16','05.12.2026','Calendar Sync',['Persönliche Kalenderlinks und serverseitige Einstellungen']],
+['V1.3.0.16','05.12.2026','Kalenderlink Design',['Private URL ausblenden; Link verfügbar und Link kopiert als Status anzeigen']],
+['V1.3.0.15','05.12.2026','Calendar Sync Diagnose',['Serverseitige Fehlerstufe im Kalender-Popup anzeigen']],
+['V1.3.0.14','05.12.2026','Calendar Sync',['Persönliche Kalenderlinks und serverseitige Einstellungen']],
 ['V1.3.0.13','05.12.2026','Calendar Sync Designvorschau',['Kalendereinstellungen unter Mein Konto; lokale Vorschau der Terminfilter']],
 ['V1.3.0.12','05.12.2026','Kalenderdiagnose Fix',['Unnötige Token-Aktualisierung beim Servertest entfernt']],
 ['V1.3.0.11','05.12.2026','Kalender-Serverdiagnose',['Authentifizierter Firebase- und Firestore-Verbindungstest']],
