@@ -1,5 +1,5 @@
 import {instrumentIcon} from './instrument-icons.js?v=1';
-import {VERSION,updates} from './version.js?v=1.3.0.14';
+import {VERSION,updates} from './version.js?v=1.3.0.15';
 import {collection,doc,getDoc,getDocs,setDoc,updateDoc,writeBatch,deleteDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const roles={admin:"Administrator",finance:"Money Talks",rent:"Rent Check",member:"Bandmitglied",guest:"Gast"};
 const presets=[["Jessy","Gesang","finance"],["Stefan","Gitarre","rent"],["Morske","Schlagzeug","member"]];
@@ -16,7 +16,7 @@ function openCalendarSettings(user){
  const h=el('h2','CALENDAR SYNC');h.id='calendar-settings-title';h.style.cssText='color:#d5b331;margin:0 0 4px';el('small','Never miss a gig.');el('p','Synchronisiere deine Backstage-Termine mit deinem persönlichen Kalender.');
  const close=el('button','×');close.type='button';close.setAttribute('aria-label','Schließen');close.style.cssText='position:absolute;right:10px;top:10px';close.onclick=()=>d.close();
  const defaults={active:false,rehearsal:true,jam:true,gig:true,studio:true,other:true,pending:false};let prefs={...defaults},link=null,busy=true;const notice=el('p','Kalendereinstellungen werden geladen …');notice.className='notice';
- const api=async(body)=>{const token=await user.getIdToken();const r=await fetch('https://the-violets-calendar-api.hanneslange64.workers.dev/subscription',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+ const api=async(body)=>{const token=await user.getIdToken();const r=await fetch('https://the-violets-calendar-api.hanneslange64.workers.dev/subscription',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok){const data=await r.json().catch(()=>({}));const stages=['route','firebase-auth','service-account','member-read','subscription-read','subscription-write','link-generation'];throw Error('HTTP '+r.status+(stages.includes(data.stage)?' – '+data.stage:''))}return r.json()};
  const apply=data=>{prefs={active:data.active,...data.filters};link=data.link;for(const [name,input,paint] of toggles){input.checked=!!prefs[name];paint()}};
  const save=async(rotate=false)=>{busy=true;refresh();notice.textContent='Wird gespeichert …';try{apply(await api({active:prefs.active,filters:Object.fromEntries(Object.keys(defaults).filter(k=>k!=='active').map(k=>[k,prefs[k]])),rotate}));notice.textContent='Einstellungen gespeichert.'}catch(e){notice.textContent='Speichern fehlgeschlagen: '+e.message;try{apply(await api())}catch{link=null}}finally{busy=false;refresh()}};
  const toggles=[];
