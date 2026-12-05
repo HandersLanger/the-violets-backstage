@@ -12,7 +12,7 @@ import {showBoard,closeBoard} from "./blackboard.js?v=1.3.0.10";
 import {showMission,closeMission} from "./mission.js?v=news3";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=1.3.0.10";
 import {showCalendar,closeCalendar} from "./calendar.js?v=1.3.0.10";
-import {showAdmin,instrumentTitle} from "./admin.js?v=1.3.0.11";
+import {showAdmin,instrumentTitle} from "./admin.js?v=1.3.0.12";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,signOut,deleteUser,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,onSnapshot,getDoc,getDocs,deleteDoc,setDoc,serverTimestamp,runTransaction,writeBatch,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";

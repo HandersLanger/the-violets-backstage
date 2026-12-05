@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.11';
+export const VERSION='V1.3.0.12';
 export const updates=[
+['V1.3.0.12','05.12.2026','Kalenderdiagnose Fix',['Unnötige Token-Aktualisierung beim Servertest entfernt']],
 ['V1.3.0.11','05.12.2026','Kalender-Serverdiagnose',['Authentifizierter Firebase- und Firestore-Verbindungstest']],
 ['V1.3.0.10','05.12.2026','Systemdiagnose',['Calendar Sync in Systemeinstellungen verschoben; Vault-Verbindungstest optisch angeglichen']],
 ['V1.3.0.9','05.12.2026','Calendar Sync Vorbereitung',['Diagnosebutton im Admin-Profil; Kalenderintegration noch in Vorbereitung']],
