@@ -1,5 +1,5 @@
 import {instrumentIcon} from './instrument-icons.js?v=1';
-import {VERSION,updates} from './version.js?v=1.1.0.6';
+import {VERSION,updates} from './version.js?v=1.2.0.0';
 import {collection,doc,getDoc,getDocs,setDoc,updateDoc,writeBatch,deleteDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const roles={admin:"Administrator",finance:"Money Talks",rent:"Rent Check",member:"Bandmitglied",guest:"Gast"};
 const presets=[["Jessy","Gesang","finance"],["Stefan","Gitarre","rent"],["Morske","Schlagzeug","member"]];
