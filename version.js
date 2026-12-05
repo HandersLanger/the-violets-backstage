@@ -1,5 +1,6 @@
-export const VERSION='V1.2.2.2';
+export const VERSION='V1.2.2.3';
 export const updates=[
+["V1.2.2.3","05.12.2026","Blackboard Punkrock Design",["Neue Aktionskacheln im Bandstil","Abstimmungsergebnisse direkt auf der Pinnwand","Einzeilige Antwortoptionen mit dynamischer Schriftgröße"]],
 ["V1.2.2.2","05.12.2026","Blackboard Direktzugriff",["Zetteltyp sichtbar","Dashboard öffnet die konkrete Abstimmung"]],
 ["V1.2.2.1","05.12.2026","Blackboard Feinschliff",["Einzelne Abstimmungsoptionen","Kompakte Notizaktionen und überarbeitete Eingabemasken"]],
 ["V1.2.2.0","05.12.2026","The Blackboard Update",["Korkpinnwand mit persönlichen Notizzetteln","Neue Notiz- und Abstimmungsdialoge","Farbige Kommentare und Ergebnisbalken"]],
