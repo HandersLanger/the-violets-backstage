@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.3';
+export const VERSION='V1.3.0.4';
 export const updates=[
+['V1.3.0.4','05.12.2026','Lyrics Design',['Senfgelbe SVG-Icons für TXT-Download, Bearbeiten und Löschen']],
 ['V1.3.0.3','05.12.2026','Lyrics Ordner',['Lyrics-Editor in gleichnamigen Unterordnern','Songbezogene Lyrics-Ansicht']],
 ['V1.3.0.2','05.12.2026','Vault Upload',['Direkter Upload in jedem Vault-Ordner']],
 ['V1.3.0.1','05.12.2026','Blackboard Design',['Einheitliche Kacheln und SVG-Icons im Kalenderstil']],
