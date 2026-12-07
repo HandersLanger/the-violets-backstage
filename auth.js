@@ -9,7 +9,7 @@ import {showWiki,closeWiki} from "./wiki.js?v=1.3.0.10";
 import {showSocial,closeSocial} from "./social.js";
 import {showVault,closeVault} from "./vault.js?v=1.3.0.10";
 import {showBoard,closeBoard} from "./blackboard.js?v=1.3.0.10";
-import {showMission,closeMission} from "./mission.js?v=1.3.1.4";
+import {showMission,closeMission} from "./mission.js?v=1.3.1.5";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=1.3.0.10";
 import {showCalendar,closeCalendar} from "./calendar.js?v=1.3.0.10";
 import {showAdmin,instrumentTitle} from "./admin.js?v=1.3.0.18";
@@ -45,7 +45,7 @@ function offerInstall(uid){
 async function requestAccess(user,current){try{const rejection=await getDoc(doc(db,'accessRejections',user.uid));if(current!==generation)return;if(rejection.exists()){message('🚫 NO BACKSTAGE PASS! Tja … der Admin hat wohl keinen Bock auf dich. 😜 Aber wenn du ihn kennst, liefer ihm einen verdammt guten Grund, warum du hier reingehörst.');return}await setDoc(doc(db,'accessRequests',user.uid),{name:(user.displayName||'').slice(0,120),email:user.email||'',createdAt:serverTimestamp()});if(current===generation&&!session)message('Deine Anmeldeanfrage wurde gesendet. Bitte warte auf die Freigabe.');}catch(e){if(current===generation&&!session)message('Zugangsanfrage konnte nicht gespeichert werden. Fehlercode: '+(e.code||e.message||'unbekannt'));}}
 
 const beerIds={'HJ6chfXkfAZLqfzeLo4sqWorYgb2':'hannes','AbyjNT8YSLOgGFU1E8ELFtHes6F2':'stefan','Dk74SJO7sScf6aUIj5ETHsD5EXj2':'stefan'};
-const beerName=p=>p==='hannes'?'Hannes':'Stefan';
+const beerName=p=>p==='hannes'?'Hannes':'Breuli';
 window.canBeer=()=>!!(session?.profile.active&&['admin','member','finance','rent'].includes(session.profile.role)&&beerIds[session.user.uid]);
 const beerRef=doc(db,'beerDuty','status');
 async function beerAction(action){if(!window.canBeer())return;const uid=session.user.uid,person=beerIds[uid];await runTransaction(db,async tx=>{const snap=await tx.get(beerRef);if(session?.user.uid!==uid)throw Error('Sitzung geändert');if(!snap.exists()){if(action!=='init')throw Error('Bierdienst noch nicht initialisiert');tx.set(beerRef,{current:'hannes',emergency:false,requestedAt:null,requestedBy:'',lastCompletedAt:null,updatedAt:serverTimestamp()});return}const d=snap.data();if(action==='request'&&!d.emergency)tx.update(beerRef,{emergency:true,requestedAt:serverTimestamp(),requestedBy:person,updatedAt:serverTimestamp()});if(action==='cancel'&&d.emergency)tx.update(beerRef,{emergency:false,requestedAt:null,requestedBy:'',updatedAt:serverTimestamp()});if(action==='complete'&&d.current===person)tx.update(beerRef,{current:person==='hannes'?'stefan':'hannes',emergency:false,requestedAt:null,requestedBy:'',lastCompletedAt:serverTimestamp(),updatedAt:serverTimestamp()})})}

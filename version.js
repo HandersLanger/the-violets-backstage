@@ -1,5 +1,6 @@
-export const VERSION='V1.3.1.4';
+export const VERSION='V1.3.1.5';
 export const updates=[
+['V1.3.1.5','07.12.2026','Bierdienst',['Anzeigename Breuli statt Stefan']],
 ['V1.3.1.4','07.12.2026','Biernot Design',['Dashboard-Hinweis im Bandstil, SVG-Symbole und Mission Complete']],
 ['V1.3.1.3','07.12.2026','Biernot zurückziehen',['Biernotstatus kann von beiden Berechtigten aufgehoben werden; ergänzte Firestore-Regeln erforderlich']],
 ['V1.3.1.2','07.12.2026','Biernot Fix',['Direkte transaktionale Initialisierung und Fehleranzeige']],
