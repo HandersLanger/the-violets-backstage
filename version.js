@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.20';
+export const VERSION='V1.3.0.21';
 export const updates=[
+['V1.3.0.21','07.12.2026','Mission Control',['Kompakte Aufgaben, runde Checkboxen, aufklappbare Details und kleine Filterreiter']],
 ['V1.3.0.20','07.12.2026','Mission Control',['Kompakte Übersicht, neue Aktionskacheln und standardmäßig geschlossene Projektkategorien']],
 ['V1.3.0.19','07.12.2026','Dashboard Uhrzeiten',['Uhr bei Proben- und Jam-Benachrichtigungen ergänzen']],
 ['V1.3.0.18','07.12.2026','Backstage Talk',['Datum und Uhrzeit an jeder Chatnachricht anzeigen']],
