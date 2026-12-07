@@ -1,5 +1,8 @@
-export const VERSION='V1.3.3.9';
+export const VERSION='V1.3.4.1';
 export const updates=[
+['V1.3.4.1','07.12.2026','Lyrics Rehearsal Mode',['Vollbild, Schriftgröße, Kontrast und Wake Lock']],
+['V1.3.4.0','07.12.2026','PDF Viewer',['PDF.js mit Seitenwechsel und Zoom']],
+['V1.3.3.10','07.12.2026','Audio Player',['Kompakte Steuerung und zwei To-do Optionen']],
 ['V1.3.3.9','07.12.2026','Vault File Design',['Dateikacheln, Vorschau und Endordner ohne Ordnererstellung']],
 ['V1.3.3.8','07.12.2026','Vault Refinement',['Kompakte Uploadkachel, Ordner-Dropdown und breite Suche']],
 ['V1.3.3.7','07.12.2026','Inside the Vault',['Ordnerlayout und Recent Files mit Zielpfad und Download']],
