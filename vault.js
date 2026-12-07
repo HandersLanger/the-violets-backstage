@@ -1,4 +1,4 @@
-import {syncSongs,songStatuses} from "./song-sync.js?v=1";
+import {syncSongs,songStatuses} from "./song-sync.js?v=2";
 import {collection,doc,getDocs,onSnapshot,updateDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const API="https://the-violets-vault-api.hanneslange64.workers.dev";
 let active=null;

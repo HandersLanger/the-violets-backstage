@@ -1,5 +1,6 @@
-export const VERSION='V1.3.5.0';
+export const VERSION='V1.3.5.1';
 export const updates=[
+['V1.3.5.1','07.12.2026','Songbook Audio Sync',['Weitere Audioformate automatisch verknüpfen']],
 ['V1.3.5.0','07.12.2026','Android Multi-Upload',['Mehrfachauswahl im Android-Dateimanager aktiviert']],
 ['V1.3.4.4','07.12.2026','Audio Controls Design',['Quadratische Sprungtasten und runde SVG-Transporttasten']],
 ['V1.3.4.3','07.12.2026','Audio SVG Icons',['Doppelpfeile unter der Sekundenangabe']],
