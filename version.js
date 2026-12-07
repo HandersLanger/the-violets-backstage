@@ -1,5 +1,6 @@
-export const VERSION='V1.3.8.1';
+export const VERSION='V1.3.8.2';
 export const updates=[
+['V1.3.8.2','07.12.2026','Songbook Mini Player Controls',['Fünf-Sekunden-Sprungtasten mit SVG-Doppelpfeilen']],
 ['V1.3.8.1','07.12.2026','Backstage Update',['Neues Updater-Design mit Versionsvergleich und Release-Hinweisen']],
 ['V1.3.8.0','07.12.2026','Songbook Mini Player',['Direkte Audiowiedergabe mit Play/Pause und Stopp']],
 ['V1.3.7.0','07.12.2026','Probe- und Livemitschnitte',['Gemeinsame Aufnahmekategorie je Song mit automatischer Verknüpfung']],
