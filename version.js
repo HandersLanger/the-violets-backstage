@@ -1,5 +1,6 @@
-export const VERSION='V1.3.8.3';
+export const VERSION='V1.3.8.4';
 export const updates=[
+['V1.3.8.4','07.12.2026','Recent Files Fix',['Dateilistenüberschrift in Recent Files korrigiert']],
 ['V1.3.8.3','07.12.2026','Updater Cache Fix',['Aktuelle Updater-Version laden und App-Cache erneuern']],
 ['V1.3.8.2','07.12.2026','Songbook Mini Player Controls',['Fünf-Sekunden-Sprungtasten mit SVG-Doppelpfeilen']],
 ['V1.3.8.1','07.12.2026','Backstage Update',['Neues Updater-Design mit Versionsvergleich und Release-Hinweisen']],
