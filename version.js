@@ -1,5 +1,6 @@
-export const VERSION='V1.3.6.0';
+export const VERSION='V1.3.7.0';
 export const updates=[
+['V1.3.7.0','07.12.2026','Probe- und Livemitschnitte',['Gemeinsame Aufnahmekategorie je Song mit automatischer Verknüpfung']],
 ['V1.3.6.0','07.12.2026','Song Releases',['Veröffentlichungsordner je Song und automatische Songbook-Verknüpfung']],
 ['V1.3.5.1','07.12.2026','Songbook Audio Sync',['Weitere Audioformate automatisch verknüpfen']],
 ['V1.3.5.0','07.12.2026','Android Multi-Upload',['Mehrfachauswahl im Android-Dateimanager aktiviert']],
