@@ -1,8 +1,8 @@
-export const VERSION='V1.3.0.26';
+export const VERSION='V1.3.1.2';
 export const updates=[
-['V1.3.0.26','07.12.2026','Biernot Fix',['Direkte transaktionale Initialisierung und Fehleranzeige']],
-['V1.3.0.25','07.12.2026','Biernot Design',['Finanzen wieder volle Breite, gelbes Bier-Symbol']],
-['V1.3.0.24','07.12.2026','Biernot',['Privater Bierdienst mit Dashboard-Benachrichtigung und automatischem Wechsel']],
+['V1.3.1.2','07.12.2026','Biernot Fix',['Direkte transaktionale Initialisierung und Fehleranzeige']],
+['V1.3.1.1','07.12.2026','Biernot Design',['Finanzen wieder volle Breite, gelbes Bier-Symbol']],
+['V1.3.1.0','07.12.2026','Biernot',['Privater Bierdienst mit Dashboard-Benachrichtigung und automatischem Wechsel']],
 ['V1.3.0.23','07.12.2026','Mission Control',['Meine Aufgaben als Standardfilter und rote Löschkreuze']],
 ['V1.3.0.22','07.12.2026','Mission Control',['Aufgaben und Projekte in separaten Popups erstellen und bearbeiten']],
 ['V1.3.0.21','07.12.2026','Mission Control',['Kompakte Aufgaben, runde Checkboxen, aufklappbare Details und kleine Filterreiter']],
