@@ -1,5 +1,6 @@
-export const VERSION='V1.3.3.3';
+export const VERSION='V1.3.3.4';
 export const updates=[
+['V1.3.3.4','07.12.2026','Upload Monitor',['Manueller Abbruch mit kurzer Statusmeldung statt Fehleranzeige']],
 ['V1.3.3.3','07.12.2026','Upload Monitor',['Sticky Uploadanzeige mit Dateiname, Restzeit und Geschwindigkeit']],
 ['V1.3.3.2','07.12.2026','Vault Redesign',['Neue Startseite, Speicheranzeige und Recent Files']],
 ['V1.3.3.1','07.12.2026','Upload Recovery',['Multipart-Pause, Wiederholung und Abbruch']],
