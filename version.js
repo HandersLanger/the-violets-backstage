@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.18';
+export const VERSION='V1.3.0.19';
 export const updates=[
+['V1.3.0.19','07.12.2026','Dashboard Uhrzeiten',['Uhr bei Proben- und Jam-Benachrichtigungen ergänzen']],
 ['V1.3.0.18','07.12.2026','Backstage Talk',['Datum und Uhrzeit an jeder Chatnachricht anzeigen']],
 ['V1.3.0.17','05.12.2026','Probenplanung Fix',['Gespeicherte Abstimmung beim Öffnen korrekt laden; Eingaben erst nach Datenabruf freigeben']],
 ['V1.3.0.16','05.12.2026','Kalenderlink Design',['Private URL ausblenden; Link verfügbar und Link kopiert als Status anzeigen']],
