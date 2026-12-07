@@ -1,5 +1,6 @@
-export const VERSION='V1.3.8.6';
+export const VERSION='V1.3.8.7';
 export const updates=[
+['V1.3.8.7','07.12.2026','Violetpedia Design',['Kategorienübersicht mit Artikelzahlen und Dropdown-Menüs']],
 ['V1.3.8.6','07.12.2026','Studio SVG Alignment',['Individuelle Studio-Icons und zentrierte Kacheloptik']],
 ['V1.3.8.5','07.12.2026','Studio Folder Layout',['Feste Ordnerreihenfolge und saubere Kachelbeschriftungen']],
 ['V1.3.8.4','07.12.2026','Recent Files Fix',['Dateilistenüberschrift in Recent Files korrigiert']],
