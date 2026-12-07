@@ -9,7 +9,7 @@ import {showWiki,closeWiki} from "./wiki.js?v=1.3.0.10";
 import {showSocial,closeSocial} from "./social.js";
 import {showVault,closeVault} from "./vault.js?v=1.3.0.10";
 import {showBoard,closeBoard} from "./blackboard.js?v=1.3.0.10";
-import {showMission,closeMission} from "./mission.js?v=1.3.0.22";
+import {showMission,closeMission} from "./mission.js?v=1.3.0.23";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=1.3.0.10";
 import {showCalendar,closeCalendar} from "./calendar.js?v=1.3.0.10";
 import {showAdmin,instrumentTitle} from "./admin.js?v=1.3.0.18";
