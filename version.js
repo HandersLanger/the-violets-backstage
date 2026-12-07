@@ -1,5 +1,6 @@
-export const VERSION='V1.3.1.5';
+export const VERSION='V1.3.2.0';
 export const updates=[
+['V1.3.2.0','07.12.2026','Vault Drag & Drop',['Dateiauswahl für alle Typen und direkter Mehrfachupload in aktuelle Ordnerebene']],
 ['V1.3.1.5','07.12.2026','Bierdienst',['Anzeigename Breuli statt Stefan']],
 ['V1.3.1.4','07.12.2026','Biernot Design',['Dashboard-Hinweis im Bandstil, SVG-Symbole und Mission Complete']],
 ['V1.3.1.3','07.12.2026','Biernot zurückziehen',['Biernotstatus kann von beiden Berechtigten aufgehoben werden; ergänzte Firestore-Regeln erforderlich']],
