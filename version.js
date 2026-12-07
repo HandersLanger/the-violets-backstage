@@ -1,5 +1,6 @@
-export const VERSION='V1.3.3.8';
+export const VERSION='V1.3.3.9';
 export const updates=[
+['V1.3.3.9','07.12.2026','Vault File Design',['Dateikacheln, Vorschau und Endordner ohne Ordnererstellung']],
 ['V1.3.3.8','07.12.2026','Vault Refinement',['Kompakte Uploadkachel, Ordner-Dropdown und breite Suche']],
 ['V1.3.3.7','07.12.2026','Inside the Vault',['Ordnerlayout und Recent Files mit Zielpfad und Download']],
 ['V1.3.3.6','07.12.2026','Vault Layout',['Uploadkachel auf Startseite entfernt, vier Hauptkacheln vergrößert']],
