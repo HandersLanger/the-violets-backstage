@@ -1,5 +1,6 @@
-export const VERSION='V1.3.0.25';
+export const VERSION='V1.3.0.26';
 export const updates=[
+['V1.3.0.26','07.12.2026','Biernot Fix',['Direkte transaktionale Initialisierung und Fehleranzeige']],
 ['V1.3.0.25','07.12.2026','Biernot Design',['Finanzen wieder volle Breite, gelbes Bier-Symbol']],
 ['V1.3.0.24','07.12.2026','Biernot',['Privater Bierdienst mit Dashboard-Benachrichtigung und automatischem Wechsel']],
 ['V1.3.0.23','07.12.2026','Mission Control',['Meine Aufgaben als Standardfilter und rote Löschkreuze']],
