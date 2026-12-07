@@ -1,5 +1,6 @@
-export const VERSION='V1.3.4.2';
+export const VERSION='V1.3.4.3';
 export const updates=[
+['V1.3.4.3','07.12.2026','Audio SVG Icons',['Doppelpfeile unter der Sekundenangabe']],
 ['V1.3.4.2','07.12.2026','Compact Audio Controls',['Vier kompakte Player-Buttons in einer Zeile']],
 ['V1.3.4.1','07.12.2026','Lyrics Rehearsal Mode',['Vollbild, Schriftgröße, Kontrast und Wake Lock']],
 ['V1.3.4.0','07.12.2026','PDF Viewer',['PDF.js mit Seitenwechsel und Zoom']],
