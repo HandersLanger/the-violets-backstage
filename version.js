@@ -1,5 +1,6 @@
-export const VERSION='V1.3.3.1';
+export const VERSION='V1.3.3.2';
 export const updates=[
+['V1.3.3.2','07.12.2026','Vault Redesign',['Neue Startseite, Speicheranzeige und Recent Files']],
 ['V1.3.3.1','07.12.2026','Upload Recovery',['Multipart-Pause, Wiederholung und Abbruch']],
 ['V1.3.3.0','07.12.2026','Vault Multipart',['Dateien bis 2 GB in 50 MB Paketen übertragen']],
 ['V1.3.2.7','07.12.2026','Dashboard Layout',['Kalender und Notizen nebeneinander']],
