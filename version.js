@@ -1,5 +1,6 @@
-export const VERSION='V1.3.3.6';
+export const VERSION='V1.3.3.7';
 export const updates=[
+['V1.3.3.7','07.12.2026','Inside the Vault',['Ordnerlayout und Recent Files mit Zielpfad und Download']],
 ['V1.3.3.6','07.12.2026','Vault Layout',['Uploadkachel auf Startseite entfernt, vier Hauptkacheln vergrößert']],
 ['V1.3.3.5','07.12.2026','Clean the Vault',['Alte Uploadleiste ausgeblendet und manuelle Speicherbereinigung im Adminbereich']],
 ['V1.3.3.4','07.12.2026','Upload Monitor',['Manueller Abbruch mit kurzer Statusmeldung statt Fehleranzeige']],
