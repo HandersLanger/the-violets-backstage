@@ -1,4 +1,4 @@
-import {lyricsUI} from "./vault.js?v=1.3.8.5";
+import {lyricsUI} from "./vault.js?v=1.3.8.6";
 import {syncSongs,renameLinkedSong} from "./song-sync.js?v=4";
 import {collection,doc,onSnapshot,addDoc,setDoc,deleteDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 let stops=[],epoch=0,miniStop=null;
