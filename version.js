@@ -1,5 +1,6 @@
-export const VERSION='V1.3.2.6';
+export const VERSION='V1.3.2.7';
 export const updates=[
+['V1.3.2.7','07.12.2026','Dashboard Layout',['Kalender und Notizen nebeneinander']],
 ['V1.3.2.6','07.12.2026','Probenagenda',['Notiz-Kachel in der nächsten Probe auf dem Dashboard']],
 ['V1.3.2.5','07.12.2026','Dashboard',['Aufklappbare Benachrichtigungen mit senfgelben Pfeilen']],
 ['V1.3.2.4','07.12.2026','Drop the Noise',['Android Dokumenten-Picker in einheitliche Upload-Kachel integriert']],
