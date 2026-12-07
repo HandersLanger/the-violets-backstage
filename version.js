@@ -1,5 +1,6 @@
-export const VERSION='V1.3.2.4';
+export const VERSION='V1.3.2.5';
 export const updates=[
+['V1.3.2.5','07.12.2026','Dashboard',['Aufklappbare Benachrichtigungen mit senfgelben Pfeilen']],
 ['V1.3.2.4','07.12.2026','Drop the Noise',['Android Dokumenten-Picker in einheitliche Upload-Kachel integriert']],
 ['V1.3.2.3','07.12.2026','Android Dokumentenauswahl',['Alternativer Picker ohne Medien-MIME-Typen als Diagnosetest']],
 ['V1.3.2.2','07.12.2026','Android Dateiauswahl',['Alternativer Einzeldatei-Picker für Dokumente und Audio in Vault-Ordnern']],
