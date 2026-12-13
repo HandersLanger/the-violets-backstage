@@ -5,7 +5,7 @@ import {showNews,closeNews} from "./news.js?v=3";
 import {showTalk,closeTalk} from "./talk.js?v=1.3.0.18";
 import {showGuest,closeGuest} from "./guest.js?v=2";
 import {showRent,closeRent,rentOutstanding} from "./rent.js?v=9";
-import {showWiki,closeWiki} from "./wiki.js?v=1.3.8.7";
+import {showWiki,closeWiki} from "./wiki.js?v=1.3.8.8";
 import {showSocial,closeSocial} from "./social.js";
 import {showVault,closeVault} from "./vault.js?v=1.3.8.7";
 import {showBoard,closeBoard} from "./blackboard.js?v=1.3.0.10";
