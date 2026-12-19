@@ -26,3 +26,8 @@ h2,h3,.tile strong{font-family:'Arial Narrow','Roboto Condensed',Arial,sans-seri
 .tile small{background:#e8d5ae;font-family:Arial,sans-serif;font-weight:700;transform:rotate(-2deg)}
 .tile svg{stroke-width:1.9;filter:none}.tile.big svg{width:clamp(58px,16vw,82px);height:clamp(58px,16vw,82px)}
 nav{background:#291027}.panel,.month{background:var(--grit),linear-gradient(125deg,#48143e,#2c1029)}
+
+/* Original band wordmark: crop only the transparent SVG canvas, not the artwork. */
+header h1.violets-wordmark{transform:none;text-shadow:none;display:flex;justify-content:center}
+.violets-wordmark-crop{display:block;position:relative;overflow:hidden;width:clamp(180px,53vw,280px);max-width:calc(100% - 112px);aspect-ratio:400/173}
+.violets-wordmark-crop img{position:absolute;display:block;width:120%;max-width:none;height:auto;left:-10%;top:0;transform:translateY(-32.9166667%)}

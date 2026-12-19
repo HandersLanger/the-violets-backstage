@@ -1,5 +1,6 @@
-export const VERSION='V1.3.8.8';
+export const VERSION='V1.3.8.9';
 export const updates=[
+['V1.3.8.9','19.12.2026','Original VIOLETS Header',['Originaler Band-Schriftzug als responsive SVG im Backstage-Header.']],
 ['V1.3.8.8','13.12.2026','Songbook PDF Viewer',['PDF-Noten direkt im Songbook öffnen','Vollbild, Seitenwechsel, Zoom und optionaler Download']],
 ['V1.3.8.7','07.12.2026','Violetpedia Design',['Kategorienübersicht mit Artikelzahlen und Dropdown-Menüs']],
 ['V1.3.8.6','07.12.2026','Studio SVG Alignment',['Individuelle Studio-Icons und zentrierte Kacheloptik']],
