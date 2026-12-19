@@ -1,5 +1,6 @@
-export const VERSION='V1.3.8.10';
+export const VERSION='V1.3.8.11';
 export const updates=[
+['V1.3.8.11','19.12.2026','Original VIOLETS Header',['Originaler Band-Schriftzug als verlustfreie WebP-Grafik; geringerer Renderingaufwand und responsive Darstellung.']],
 ['V1.3.8.10','19.12.2026','Header Wiederherstellung',['Vorherige Backstage-Darstellung wiederhergestellt.']],
 ['V1.3.8.9','19.12.2026','Original VIOLETS Header',['Originaler Band-Schriftzug als responsive SVG im Backstage-Header.']],
 ['V1.3.8.8','13.12.2026','Songbook PDF Viewer',['PDF-Noten direkt im Songbook öffnen','Vollbild, Seitenwechsel, Zoom und optionaler Download']],
