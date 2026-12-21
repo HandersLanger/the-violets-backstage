@@ -1,0 +1,12 @@
+// In den vorhandenen Block match /users/{userId} einfügen.
+// Andere Regeln beibehalten; keine neuen Leseberechtigungen erforderlich.
+// Foto wird als kleiner JPEG-Thumbnail gespeichert, '' entfernt das Bild.
+allow update: if isActiveUser()
+  && request.auth.uid == userId
+  && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['profilePhoto'])
+  && request.resource.data.profilePhoto is string
+  && request.resource.data.profilePhoto.size() <= 60000
+  && (
+    request.resource.data.profilePhoto == ''
+    || request.resource.data.profilePhoto.matches('^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$')
+  );

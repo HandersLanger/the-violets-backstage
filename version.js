@@ -1,5 +1,6 @@
-export const VERSION='V1.3.8.11';
+export const VERSION='V1.4.0.0';
 export const updates=[
+['V1.4.0.0','22.12.2026','Profilbilder & Mission Control',['Breuli statt Stefan in Mission Control; Zuordnung über unveränderte UID.','Profilbild auswählen, zuschneiden, speichern oder entfernen; Anzeige in Pass, Talk, Blackboard und What’s new?','Profilbilder erfordern die ergänzende Firebase-Regel.']],
 ['V1.3.8.11','19.12.2026','Original VIOLETS Header',['Originaler Band-Schriftzug als verlustfreie WebP-Grafik; geringerer Renderingaufwand und responsive Darstellung.']],
 ['V1.3.8.10','19.12.2026','Header Wiederherstellung',['Vorherige Backstage-Darstellung wiederhergestellt.']],
 ['V1.3.8.9','19.12.2026','Original VIOLETS Header',['Originaler Band-Schriftzug als responsive SVG im Backstage-Header.']],
