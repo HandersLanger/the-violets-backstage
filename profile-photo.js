@@ -13,11 +13,11 @@ export function avatarLine(parent,person,text,size=28,tag='span'){
  line.append(avatar(person,size));const label=document.createElement('span');label.textContent=text;label.style.cssText='min-width:0;overflow-wrap:anywhere';line.append(label);parent.append(line);return line;
 }
 export async function encodeProfilePhoto(file){
- if(!file||!/^image\/(jpeg|png|webp|gif|bmp|heic|heif|avif)$/i.test(file.type))throw Error('Bitte eine unterstützte Bilddatei auswählen (z. B. JPG, PNG oder WebP).');
+ if(!file||(!/^image\//i.test(file.type)&&!((!file.type||file.type==='application/octet-stream')&&/\.(jpe?g|jfif|png|webp|gif|bmp|heic|heif|avif|tiff?|svg|ico|dng|raw|jxl|psd|apng|j2k|jp2)$/i.test(file.name))))throw Error('Bitte eine Bilddatei auswählen.');
  if(file.size>15*1024*1024)throw Error('Das Bild darf höchstens 15 MB groß sein.');
  const url=URL.createObjectURL(file);let image;
  try{
-  image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error('Das Bild konnte nicht geöffnet werden. Bitte JPG oder PNG verwenden.'));image.src=url});
+  image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error('Das Bildformat kann auf diesem Gerät nicht gelesen werden. Bitte als JPG oder PNG exportieren.'));image.src=url});
   const w=image.naturalWidth,h=image.naturalHeight;if(!w||!h||w*h>40000000)throw Error('Das Bild ist zu groß. Bitte zuerst verkleinern.');
   const crop=Math.min(w,h),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('Bildbearbeitung nicht verfügbar.');
   for(const size of [256,192,128]){canvas.width=canvas.height=size;ctx.fillStyle='#351639';ctx.fillRect(0,0,size,size);ctx.drawImage(image,(w-crop)/2,(h-crop)/2,crop,crop,0,0,size,size);

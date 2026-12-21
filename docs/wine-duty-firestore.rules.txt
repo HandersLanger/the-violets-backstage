@@ -1,0 +1,45 @@
+// Insert INSIDE match /databases/{database}/documents, alongside beerDuty.
+// The names are the canonical administrator-managed users/{uid}.name values,
+// not the self-editable alias. No other user receives wine-duty access.
+function wineDutyMember() {
+  return isMember() && get(userPath()).data.name in ['Jessy', 'Morske'];
+}
+function wineDutyPerson() {
+  return get(userPath()).data.name == 'Jessy' ? 'jessy' : 'morske';
+}
+function wineDutyShape(d) {
+  return d.keys().hasAll(['current','emergency','requestedAt','requestedBy','lastCompletedAt','updatedAt'])
+    && d.keys().hasOnly(['current','emergency','requestedAt','requestedBy','lastCompletedAt','updatedAt'])
+    && d.current in ['jessy','morske']
+    && d.emergency is bool
+    && ((d.emergency == true && d.requestedAt is timestamp && d.requestedBy in ['jessy','morske'])
+      || (d.emergency == false && d.requestedAt == null && d.requestedBy == ''))
+    && (d.lastCompletedAt == null || d.lastCompletedAt is timestamp)
+    && d.updatedAt == request.time;
+}
+match /wineDuty/status {
+  allow get: if wineDutyMember();
+  allow create: if wineDutyMember()
+    && wineDutyShape(request.resource.data)
+    && request.resource.data.current == 'jessy'
+    && request.resource.data.emergency == false
+    && request.resource.data.lastCompletedAt == null;
+  allow update: if wineDutyMember() && wineDutyShape(request.resource.data) && (
+    (resource.data.emergency == false
+      && request.resource.data.emergency == true
+      && request.resource.data.requestedBy == wineDutyPerson()
+      && request.resource.data.requestedAt == request.time
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['emergency','requestedAt','requestedBy','updatedAt']))
+    ||
+    (resource.data.emergency == true
+      && request.resource.data.emergency == false
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['emergency','requestedAt','requestedBy','updatedAt']))
+    ||
+    (resource.data.current == wineDutyPerson()
+      && request.resource.data.current != resource.data.current
+      && request.resource.data.emergency == false
+      && request.resource.data.lastCompletedAt == request.time
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['current','emergency','requestedAt','requestedBy','lastCompletedAt','updatedAt']))
+  );
+  allow list, delete: if false;
+}
