@@ -1,5 +1,6 @@
-export const VERSION='V1.4.1.0';
+export const VERSION='V1.5.0.0';
 export const updates=[
+['V1.5.0.0','22.12.2026','Push-Benachrichtigungen',['Individuelle Einstellungen für Proben, Kalender, Backstage Talk und Mission Control.','Keine Push-Nachrichten für Vault oder App-Updates.']],
 ['V1.4.1.0','22.12.2026','Weinnotdienst & Bestätigungszeitraum',['Teilnahmebestätigungen erst 365 Tage vor dem Termin.','Separater Weinnotdienst für Jessy und Morske (Firebase-Regel erforderlich).','Bilddateiauswahl für Profilbilder und Vault erweitert.']],
 ['V1.4.0.0','22.12.2026','Profilbilder & Mission Control',['Breuli statt Stefan in Mission Control; Zuordnung über unveränderte UID.','Profilbild auswählen, zuschneiden, speichern oder entfernen; Anzeige in Pass, Talk, Blackboard und What’s new?','Profilbilder erfordern die ergänzende Firebase-Regel.']],
 ['V1.3.8.11','19.12.2026','Original VIOLETS Header',['Originaler Band-Schriftzug als verlustfreie WebP-Grafik; geringerer Renderingaufwand und responsive Darstellung.']],
@@ -151,3 +152,4 @@ export const updates=[
     ]
   ]
 ];
+
