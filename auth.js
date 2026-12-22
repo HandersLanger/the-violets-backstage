@@ -1,4 +1,4 @@
-import {openPushSettings,disconnectPush,refreshPush,followPush} from './push-settings.js?v=1.5.0.0';
+import {openPushSettings,disconnectPush,refreshPush,followPush} from './push-settings.js?v=1.5.0.1';
 import {confirmationDeferred} from './confirmation-window.js?v=1.4.1.0';
 import {instrumentIcon} from './instrument-icons.js?v=1';
 import {openAgenda,agendaPanel,carryAgenda,rehearsalActive} from './agenda.js?v=1.3.0.10';
@@ -14,7 +14,7 @@ import {showBoard,closeBoard} from "./blackboard.js?v=1.4.0.0";
 import {showMission,closeMission} from "./mission.js?v=1.4.0.0";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=1.3.0.10";
 import {showCalendar,closeCalendar} from "./calendar.js?v=1.4.1.0";
-import {showAdmin,instrumentTitle} from "./admin.js?v=1.5.0.0";
+import {showAdmin,instrumentTitle} from "./admin.js?v=1.5.0.1";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,signOut,deleteUser,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,onSnapshot,getDoc,getDocs,deleteDoc,setDoc,serverTimestamp,runTransaction,writeBatch,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
