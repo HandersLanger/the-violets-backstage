@@ -1,0 +1,3 @@
+# V1.5.0.0 Push – draft
+The calendar worker's /push endpoint must be deployed and verified first. No additional service worker scope is created: messaging is attached to the existing sw.js registration; the updater is unchanged. Personal preferences are managed via authenticated Worker requests. No Vault, Songbook, Studio, Wiki, or version update pushes.
+Test: first install or enable on a supported device, grant permission, switch individual filters, send test, close the PWA, then trigger a new chat message from another account. Verify a disabled filter suppresses it, a guest cannot subscribe, and the calendar feed and existing update flow still work. Do not merge before the Worker integration and Firestore privacy checks pass.
