@@ -26,14 +26,19 @@ class Mock extends EventTarget {
  getContext(){return {drawImage(){}}}
  toBlob(cb){cb(new Blob(['thumb'],{type:'image/webp'}))}
 }
-const root=new Mock('main'), state={};
-const mockDocument={createElement:tag=>new Mock(tag)};
+const root=new Mock('main'), state={requests:new Set()};
+const mockDocument=Object.assign(new EventTarget(),{createElement:tag=>new Mock(tag),hidden:false});
 const el=(tag,text,parent=root)=>{let n=new Mock(tag,parent);n.textContent=text;parent.append(n);return n};
 const btn=(text,parent,fn)=>{const n=el('button',text,parent);n.onclick=fn;return n};
-const mockFetch=async (url,opts)=>{fetches.push([url,opts]);opts.signal.addEventListener('abort',()=>aborted.push(url),{once:true});return new Response(new Uint8Array([1,2,3]))};
+let enabled=false;
+const mockFetch=async (url,opts)=>{fetches.push([url,opts]);opts.signal.addEventListener('abort',()=>aborted.push(url),{once:true});
+ if(url==='https://private.test/')return Response.json({features:{mediaThumbnails:enabled}});
+ if(url.endsWith('/thumbnail')){if(opts.method==='PUT')return Response.json({success:true},{status:201});return new Response(new Blob(['thumb'],{type:'image/webp'}));}
+ return new Response(new Uint8Array([1,2,3]));
+};
 const mockURL={createObjectURL(blob){const url='blob:'+Math.random();objectURLs.add(url);return url},revokeObjectURL(url){objectURLs.delete(url)}};
 class Observer{constructor(cb){this.cb=cb;this.targets=[];observer=this}observe(t){this.targets.push(t)}unobserve(t){this.targets=this.targets.filter(x=>x!==t)}disconnect(){this.targets=[]}intersect(t){this.cb([{isIntersecting:true,target:t}])}}
-const {mediaGallery,mediaCard,mediaBlob,fileKind}=new Function('root','state','alive','el','btn','vaultIcon','size','user','API','fetch','URL','document','Image','IntersectionObserver',kind+'\n'+functions+'\nreturn {mediaGallery,mediaCard,mediaBlob,fileKind}')(
+const {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}=new Function('root','state','alive','el','btn','vaultIcon','size','user','API','fetch','URL','document','Image','IntersectionObserver',kind+'\n'+functions+'\nreturn {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}')(
  root,state,()=>active,el,btn,(parent,k)=>el('span',k,parent),n=>String(n),{getIdToken:async()=>'token'},'https://private.test',mockFetch,mockURL,mockDocument,class extends Mock{constructor(){super('img')}},Observer);
 const f=(id,name,type,size=3)=>({id,filename:name,content_type:type,size_bytes:size});
 const one=f('a / b','first.png','image/png'),two=f('two','second.jpg','image/jpeg'),video=f('v','clip.webm','video/webm'),audio=f('au','silent.wav','audio/wav'),big=f('big','big.mp4','video/mp4',300000000);
@@ -41,7 +46,7 @@ const gallery=mediaGallery([one,two]),container=el('div',''),c1=mediaCard(contai
 const settle=()=>new Promise(r=>setTimeout(r,15));
 assert.equal(fetches.length,0); // lazy
 observer.intersect(c1.row.children[0]);await settle();
-assert.equal(fetches[0][0],'https://private.test/files/a%20%2F%20b');assert.equal(fetches[0][1].headers.Authorization,'Bearer token');
+assert.equal(fetches[0][0],'https://private.test/');assert.equal(fetches[1][0],'https://private.test/files/a%20%2F%20b');assert.equal(fetches[1][1].headers.Authorization,'Bearer token');
 assert.equal(c1.row.children[0].children[1].hidden,false);assert.equal(c2.row.children[0].children[1].hidden,true);
 observer.intersect(cv.row.children[0]);await settle();assert.equal(cv.row.children[0].children[1].hidden,false);
 let count=fetches.length;observer.intersect(cb.row.children[0]);await settle();assert.equal(fetches.length,count);
@@ -60,4 +65,27 @@ await controls.children[1].click();state.galleryCleanup();assert.equal(node.paus
 assert.match(source,/category==="media"\?rows.filter\(f=>\["camera","video"\]/);
 assert.match(source,/profile.role==="admin"\|\|f.uploaded_by===user.uid/);
 assert.match(source,/if\(category==="media"&&kind.k==="audio"\)/);
+// The old Worker remains usable. Reopen without re-downloading a previously seen picture.
+let oldCount=fetches.length;
+let g2=mediaGallery([one,two]), c3=mediaCard(container,one,g2);
+assert.equal(c3.row.children[0].children[1].hidden,false);assert.equal(fetches.length,oldCount);
+state.galleryCleanup();
+// Stored-thumbnail path and upload-time generation with the new Worker.
+enabled=true;state.thumbnailSupport=null;
+const fresh=f('fresh','fresh.png','image/png'),later=f('later','later.png','image/png'),laterVideo=f('later-video','later.webm','video/webm');
+let g3=mediaGallery([fresh,later]);let c4=mediaCard(container,fresh,g3),c5=mediaCard(container,later,g3),c6=mediaCard(container,laterVideo,g3);
+observer.intersect(c4.row.children[0]);await settle();
+assert(fetches.some(([u])=>u.endsWith('/fresh/thumbnail')));
+assert(!fetches.some(([u])=>u.endsWith('/files/fresh')));
+await new Promise(r=>setTimeout(r,370));
+assert(fetches.some(([u])=>u.endsWith('/later/thumbnail')));
+assert(!fetches.some(([u])=>u.endsWith('/files/later-video')));
+assert(cachedThumbnail('later'));assert.equal(c5.row.children[0].children[1].hidden,true);
+oldCount=fetches.length;observer.intersect(c5.row.children[0]);await settle();assert.equal(fetches.length,oldCount);assert.equal(c5.row.children[0].children[1].hidden,false);
+state.galleryCleanup();
+await thumbnailAfterUpload('media','uploaded',new File(['test image data'],'photo.png',{type:'image/png'}));
+assert(cachedThumbnail('uploaded'));const put=fetches.find(([u,o])=>u.endsWith('/uploaded/thumbnail')&&o.method==='PUT');assert(put);assert.equal(put[1].headers.Authorization,'Bearer token');assert(put[1].body.size<=256*1024);
+oldCount=fetches.length;await thumbnailAfterUpload('studio','studio',new File(['test image data'],'photo.png',{type:'image/png'}));assert.equal(fetches.length,oldCount);
+assert.equal(objectURLs.size,0);
+console.log('PASS cache reuse, stored thumbnail, background image prefetch (no video), upload thumbnail, unchanged Studio.');
 console.log('PASS lazy loading, authenticated encoded URL, thumbnails (mock media), fullscreen navigation/swipe, video controls, oversize guard, mini-player seek/stop, URL cleanup, scoping and ownership condition.');
