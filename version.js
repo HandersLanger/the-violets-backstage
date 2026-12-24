@@ -1,5 +1,6 @@
-export const VERSION='V1.5.0.2';
+export const VERSION='V1.5.0.3';
 export const updates=[
+['V1.5.0.3','24.12.2026','Vault-Fotogalerie',['Fotos und Pressebilder werden direkt als Galerie angezeigt.','Vorschaubilder werden beim Scrollen automatisch geladen; Antippen öffnet die große Ansicht.']],
 ['V1.5.0.2','23.12.2026','Nächste mögliche Probe',['Dashboard zeigt den nächsten möglichen Probentermin inklusive noch offener Abstimmungen.','Bestätigte Probe bleibt klar erkennbar.']],
 ['V1.5.0.1','22.12.2026','Biernot & Weinnot Push',['Individuelle Erinnerungen für den zuständigen Getränkedienst vor bestätigten Proben.','Push bei gemeldeter Biernot oder Weinnot.']],
 ['V1.5.0.0','22.12.2026','Push-Benachrichtigungen',['Individuelle Einstellungen für Proben, Kalender, Backstage Talk und Mission Control.','Keine Push-Nachrichten für Vault oder App-Updates.']],
