@@ -10,12 +10,12 @@ import {showGuest,closeGuest} from "./guest.js?v=2";
 import {showRent,closeRent,rentOutstanding} from "./rent.js?v=9";
 import {showWiki,closeWiki} from "./wiki.js?v=1.3.8.8";
 import {showSocial,closeSocial} from "./social.js";
-import {showVault,closeVault} from "./vault.js?v=1.5.0.3";
+import {showVault,closeVault} from "./vault.js?v=1.5.0.4";
 import {showBoard,closeBoard} from "./blackboard.js?v=1.4.0.0";
 import {showMission,closeMission} from "./mission.js?v=1.4.0.0";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=1.3.0.10";
 import {showCalendar,closeCalendar} from "./calendar.js?v=1.4.1.0";
-import {showAdmin,instrumentTitle} from "./admin.js?v=1.5.0.3";
+import {showAdmin,instrumentTitle} from "./admin.js?v=1.5.0.4";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,sendPasswordResetEmail,createUserWithEmailAndPassword,updateProfile,signOut,deleteUser,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,collection,doc,onSnapshot,getDoc,getDocs,deleteDoc,setDoc,serverTimestamp,runTransaction,writeBatch,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -125,3 +125,4 @@ function checkUser(user){const current=++generation;unsubscribe();lock();if(!use
 onAuthStateChanged(auth,user=>{if(!registering)checkUser(user)},()=>{lock();form.hidden=false;message('Firebase-Anmeldung nicht verfügbar.');});
 
 window.newsHighlight=id=>{const n=[...document.querySelectorAll('[data-news-id]')].find(x=>x.dataset.newsId===id);if(n){n.scrollIntoView({block:'center',behavior:'smooth'});n.animate([{outline:'3px solid #d9b83e'},{outline:'3px solid transparent'}],{duration:3500})}};window.newsJump=n=>{window.newsTarget=n;window.newsReturn=true;if(n.area==='vault'){pendingVaultTarget={news:true,id:n.target,category:n.category,folder:n.folder};window.newsTarget=null}go(n.area,true);window.newsReturn=true};
+

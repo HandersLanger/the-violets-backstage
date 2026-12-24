@@ -1,5 +1,6 @@
-export const VERSION='V1.5.0.3';
+export const VERSION='V1.5.0.4';
 export const updates=[
+['V1.5.0.4','24.12.2026','Vault-Mediengalerie',['Bilder und Videos in allen Media-Ordnern mit Vorschau direkt in der Galerie.','Bilder im Vollbild mit Wisch- und Pfeilnavigation; Videos mit integriertem Player.','Audiodateien mit kompaktem Player und fünf Sekunden Vor- und Rücklauf.']],
 ['V1.5.0.3','24.12.2026','Vault-Fotogalerie',['Fotos und Pressebilder werden direkt als Galerie angezeigt.','Vorschaubilder werden beim Scrollen automatisch geladen; Antippen öffnet die große Ansicht.']],
 ['V1.5.0.2','23.12.2026','Nächste mögliche Probe',['Dashboard zeigt den nächsten möglichen Probentermin inklusive noch offener Abstimmungen.','Bestätigte Probe bleibt klar erkennbar.']],
 ['V1.5.0.1','22.12.2026','Biernot & Weinnot Push',['Individuelle Erinnerungen für den zuständigen Getränkedienst vor bestätigten Proben.','Push bei gemeldeter Biernot oder Weinnot.']],
