@@ -121,6 +121,28 @@ export function showVault(root,user,profile,db,target=null){
    const blob=await r.blob();if(!blob.size||blob.size>THUMB_LIMIT||!/^image\/(webp|jpeg|png)$/i.test(blob.type))throw Error("Ungültige Vorschau");
    return blob;
  }
+ // Persist a legacy image preview once, using the existing owner/admin permission.
+ // Limit pending writes and don't block the visible gallery on an upload.
+ function queueLegacyThumbnail(f,blob){
+   if(!alive()||profile.role==="guest"||(profile.role!=="admin"&&f.uploaded_by!==user.uid)||!f.id||!blob?.size||blob.size>THUMB_LIMIT||blob.size>Number(f.size_bytes))return;
+   const q=state.legacyThumbnails||(state.legacyThumbnails={pending:new Map(),running:0});
+   if(q.pending.size>=24||q.pending.has(f.id))return;
+   q.pending.set(f.id,{f,blob,running:false});
+   const pump=()=>{
+     if(!alive())return;
+     for(const [id,job] of q.pending){
+       if(q.running>=2)break;if(job.running)continue;job.running=true;q.running++;
+       const c=new AbortController();state.requests.add(c);const timer=setTimeout(()=>c.abort(),12000);
+       (async()=>{
+         if(!await supportsThumbnails()||!alive()||c.signal.aborted)return;
+         const token=await user.getIdToken();if(!alive()||c.signal.aborted)return;
+         const r=await fetch(API+"/files/"+encodeURIComponent(id)+"/thumbnail",{method:"PUT",headers:{Authorization:"Bearer "+token,"Content-Type":job.blob.type},body:job.blob,signal:c.signal,cache:"no-store"});
+         if(!r.ok)console.warn("Alte Vorschau konnte nicht gespeichert werden",r.status);
+       })().catch(()=>{}).finally(()=>{clearTimeout(timer);state.requests.delete(c);q.pending.delete(id);q.running--;pump()});
+     }
+   };
+   pump();
+ }
  function mediaReady(node,event,signal){return new Promise((resolve,reject)=>{
    const clear=()=>{clearTimeout(timer);node.removeEventListener(event,ok);node.removeEventListener("error",fail);signal.removeEventListener("abort",fail)};
    const ok=()=>{clear();resolve()};const fail=()=>{clear();reject(Error("Keine Vorschau"))};
@@ -134,14 +156,14 @@ export function showVault(root,user,profile,db,target=null){
      if(signal.aborted)throw Error("Abgebrochen");
      const w=kind==="video"?source.videoWidth:source.naturalWidth,h=kind==="video"?source.videoHeight:source.naturalHeight;
      if(!w||!h)throw Error("Keine Vorschau");
-     for(const dimension of [640,480,320,240]){
+     for(const dimension of (kind==="video"?[640,480,320,240]:[480,360,256,180])){
        const ratio=Math.min(1,dimension/Math.max(w,h)),canvas=document.createElement("canvas");
        canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));
        const ctx=canvas.getContext("2d");if(!ctx)throw Error("Keine Vorschau");
        ctx.drawImage(source,0,0,canvas.width,canvas.height);
-       const thumb=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.78));
+       const thumb=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",kind==="video"?.78:.72));
        if(signal.aborted)throw Error("Abgebrochen");
-       if(thumb&&thumb.size&&thumb.size<=THUMB_LIMIT&&/^image\/(webp|jpeg|png)$/i.test(thumb.type))return thumb;
+       if(thumb&&thumb.size&&thumb.size<=(kind==="video"?THUMB_LIMIT:64*1024)&&/^image\/(webp|jpeg|png)$/i.test(thumb.type))return thumb;
      }
      throw Error("Keine kleine Vorschau");
    }finally{if(source){if(kind==="video")source.pause();source.removeAttribute("src");if(kind==="video")source.load()}URL.revokeObjectURL(url)}
@@ -185,11 +207,12 @@ export function showVault(root,user,profile,db,target=null){
    }
    function display(job,blob){if(!valid()||!job.img.isConnected)return false;job.img.src=makeURL(blob);job.img.hidden=false;job.placeholder.hidden=true;return true}
    async function load(job){
-     const {f,img,placeholder}=job,kind=fileKind(f).k;
+     const {f,img,placeholder}=job,kind=fileKind(f).k;let canPersist=false;
      const fail=msg=>{if(valid()&&placeholder.isConnected&&job.visible){placeholder.textContent=msg;img.hidden=true}return job.visible};
      try{
        const cached=cachedThumbnail(f.id);if(cached)return job.visible?display(job,cached):false;
        if(kind==="camera"&&await supportsThumbnails()){
+         canPersist=true;
          if(!valid())return true;
          const thumb=await storedThumbnail(f,signal);
          if(thumb){if(!valid())return true;rememberThumbnail(f.id,thumb);return job.visible?display(job,thumb):false}
@@ -201,7 +224,7 @@ export function showVault(root,user,profile,db,target=null){
        if(!job.visible){const n=Number(f.size_bytes);if(!Number.isFinite(n)||n<=0||n>2000000||n>legacyBudget)return false;legacyBudget-=n}
        const raw=await mediaBlob(f,kind,signal,limit);if(!valid()||!img.isConnected)return true;
        const thumb=await createThumbnail(raw,kind,signal);if(!valid())return true;
-       rememberThumbnail(f.id,thumb);return job.visible?display(job,thumb):false;
+       rememberThumbnail(f.id,thumb);if(canPersist)queueLegacyThumbnail(f,thumb);return job.visible?display(job,thumb):false;
      }catch(e){return fail("Keine Vorschau · antippen")}
    }
    function show(f){
@@ -233,6 +256,9 @@ export function showVault(root,user,profile,db,target=null){
          if(isImage)node.alt=file.filename;else{node.controls=true;node.playsInline=true;node.preload="metadata"}
          node.onerror=()=>{if(seq===token)msg.textContent="Format nicht unterstützt. Bitte herunterladen."};
          node.src=url;msg.textContent="";
+         if(isImage&&!cachedThumbnail(file.id)&&profile.role!=="guest"&&(profile.role==="admin"||file.uploaded_by===user.uid)){
+           void (async()=>{if(!await supportsThumbnails()||!valid()||s.aborted)return;const thumb=await createThumbnail(blob,"camera",s);if(valid()&&!s.aborted){rememberThumbnail(file.id,thumb);queueLegacyThumbnail(file,thumb)}})().catch(()=>{});
+         }
        }catch(e){if(!dead&&seq===token&&!s.aborted)msg.textContent=e.message}
      }
      d.showModal();render(f);
