@@ -38,8 +38,9 @@ const mockFetch=async (url,opts)=>{fetches.push([url,opts]);opts.signal.addEvent
 };
 const mockURL={createObjectURL(blob){const url='blob:'+Math.random();objectURLs.add(url);return url},revokeObjectURL(url){objectURLs.delete(url)}};
 class Observer{constructor(cb){this.cb=cb;this.targets=[];observer=this}observe(t){this.targets.push(t)}unobserve(t){this.targets=this.targets.filter(x=>x!==t)}disconnect(){this.targets=[]}intersect(t){this.cb([{isIntersecting:true,target:t}])}}
-const {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}=new Function('root','state','alive','el','btn','vaultIcon','size','user','profile','API','fetch','URL','document','Image','IntersectionObserver',kind+'\n'+functions+'\nreturn {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}')(
- root,state,()=>active,el,btn,(parent,k)=>el('span',k,parent),n=>String(n),{uid:'me',getIdToken:async()=>'token'},currentProfile,'https://private.test',mockFetch,mockURL,mockDocument,class extends Mock{constructor(){super('img')}},Observer);
+const heicCalls=[];
+const {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}=new Function('root','state','alive','el','btn','vaultIcon','size','user','profile','API','fetch','URL','document','Image','IntersectionObserver','isHeicType','heicPreview',kind+'\n'+functions+'\nreturn {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}')(
+ root,state,()=>active,el,btn,(parent,k)=>el('span',k,parent),n=>String(n),{uid:'me',getIdToken:async()=>'token'},currentProfile,'https://private.test',mockFetch,mockURL,mockDocument,class extends Mock{constructor(){super('img')}},Observer,type=>/^image\/(heic|heif)/i.test(type||''),async(raw,signal,options)=>{heicCalls.push({type:raw.type,thumbnail:!!options?.thumbnail});return new Blob(['thumb'],{type:options?.thumbnail?'image/webp':'image/jpeg'})});
 const f=(id,name,type,size=3)=>({id,filename:name,content_type:type,size_bytes:size});
 const one=f('a / b','first.png','image/png'),two=f('two','second.jpg','image/jpeg'),video=f('v','clip.webm','video/webm'),audio=f('au','silent.wav','audio/wav'),big=f('big','big.mp4','video/mp4',300000000);
 const gallery=mediaGallery([one,two]),container=el('div',''),c1=mediaCard(container,one,gallery),c2=mediaCard(container,two,gallery),cv=mediaCard(container,video,gallery),cb=mediaCard(container,big,gallery);
@@ -111,3 +112,18 @@ const ownURL='https://private.test/files/own/thumbnail';missing.add(ownURL);
 g4=mediaGallery([own]);card=mediaCard(container,own,g4);observer.intersect(card.row.children[0]);await settle();
 assert(saved.has(ownURL));state.galleryCleanup();
 console.log('PASS legacy preview persisted, shared cache re-use, existing owner/admin authorization.');
+
+// HEIC from a stored original (including generic binary content type) and on upload.
+currentProfile.role='admin';
+const oldHEIC=f('legacy-heic','IMG_0001.HEIC','application/octet-stream',8000000);
+const heicURL='https://private.test/files/legacy-heic/thumbnail';missing.add(heicURL);
+const heicGallery=mediaGallery([oldHEIC]),hc=mediaCard(container,oldHEIC,heicGallery);
+observer.intersect(hc.row.children[0]);await settle();
+assert(saved.has(heicURL));assert.equal(hc.row.children[0].children[1].hidden,false);
+assert(heicCalls.some(x=>x.type==='image/heic'&&x.thumbnail));
+heicGallery.show(oldHEIC);await settle();assert(heicCalls.some(x=>x.type==='image/heic'&&!x.thumbnail));
+root.children.find(x=>x.tagName==='DIALOG').close();state.galleryCleanup();
+await thumbnailAfterUpload('media','heic-upload',new File(['test image data'],'IMG_0002.HEIF',{type:'application/octet-stream'}));
+assert(saved.has('https://private.test/files/heic-upload/thumbnail'));
+assert(heicCalls.some(x=>x.type==='image/heif'&&x.thumbnail));
+console.log('PASS HEIC legacy gallery, fullscreen and upload decoder routing.');
