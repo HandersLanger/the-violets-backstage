@@ -1,0 +1,32 @@
+name: Deploy Vault Worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/vault-worker/**'
+      - '.github/workflows/vault-worker.yml'
+permissions:
+  contents: read
+concurrency:
+  group: vault-worker-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate source and gallery
+        run: |
+          node --check .github/vault-worker/worker.mjs
+          node --test tests/vault-media.test.mjs
+          python3 .github/vault-worker/test_deploy.py
+      - name: Deploy and verify existing Vault Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 .github/vault-worker/deploy.py
