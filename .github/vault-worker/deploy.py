@@ -87,7 +87,7 @@ def deploy(version_id):
 
 def get_status(url, expected_code):
     try:
-        with urllib.request.urlopen(url, timeout=15) as result:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Backstage deployment check)", "Accept": "application/json"}), timeout=15) as result:
             return result.status == expected_code, json.load(result)
     except urllib.error.HTTPError as error:
         return error.code == expected_code, {}
