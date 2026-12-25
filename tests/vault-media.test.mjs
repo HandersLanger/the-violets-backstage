@@ -30,16 +30,16 @@ const root=new Mock('main'), state={requests:new Set()};
 const mockDocument=Object.assign(new EventTarget(),{createElement:tag=>new Mock(tag),hidden:false});
 const el=(tag,text,parent=root)=>{let n=new Mock(tag,parent);n.textContent=text;parent.append(n);return n};
 const btn=(text,parent,fn)=>{const n=el('button',text,parent);n.onclick=fn;return n};
-let enabled=false;
+let enabled=false; const missing=new Set(), saved=new Set(); const currentProfile={role:"admin"};
 const mockFetch=async (url,opts)=>{fetches.push([url,opts]);opts.signal.addEventListener('abort',()=>aborted.push(url),{once:true});
  if(url==='https://private.test/')return Response.json({features:{mediaThumbnails:enabled}});
- if(url.endsWith('/thumbnail')){if(opts.method==='PUT')return Response.json({success:true},{status:201});return new Response(new Blob(['thumb'],{type:'image/webp'}));}
+ if(url.endsWith('/thumbnail')){if(opts.method==='PUT'){saved.add(url);return Response.json({success:true},{status:201})}if(missing.has(url)&&!saved.has(url))return new Response('',{status:404});return new Response(new Blob(['thumb'],{type:'image/webp'}));}
  return new Response(new Uint8Array([1,2,3]));
 };
 const mockURL={createObjectURL(blob){const url='blob:'+Math.random();objectURLs.add(url);return url},revokeObjectURL(url){objectURLs.delete(url)}};
 class Observer{constructor(cb){this.cb=cb;this.targets=[];observer=this}observe(t){this.targets.push(t)}unobserve(t){this.targets=this.targets.filter(x=>x!==t)}disconnect(){this.targets=[]}intersect(t){this.cb([{isIntersecting:true,target:t}])}}
-const {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}=new Function('root','state','alive','el','btn','vaultIcon','size','user','API','fetch','URL','document','Image','IntersectionObserver',kind+'\n'+functions+'\nreturn {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}')(
- root,state,()=>active,el,btn,(parent,k)=>el('span',k,parent),n=>String(n),{getIdToken:async()=>'token'},'https://private.test',mockFetch,mockURL,mockDocument,class extends Mock{constructor(){super('img')}},Observer);
+const {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}=new Function('root','state','alive','el','btn','vaultIcon','size','user','profile','API','fetch','URL','document','Image','IntersectionObserver',kind+'\n'+functions+'\nreturn {mediaGallery,mediaCard,mediaBlob,fileKind,thumbnailAfterUpload,cachedThumbnail}')(
+ root,state,()=>active,el,btn,(parent,k)=>el('span',k,parent),n=>String(n),{uid:'me',getIdToken:async()=>'token'},currentProfile,'https://private.test',mockFetch,mockURL,mockDocument,class extends Mock{constructor(){super('img')}},Observer);
 const f=(id,name,type,size=3)=>({id,filename:name,content_type:type,size_bytes:size});
 const one=f('a / b','first.png','image/png'),two=f('two','second.jpg','image/jpeg'),video=f('v','clip.webm','video/webm'),audio=f('au','silent.wav','audio/wav'),big=f('big','big.mp4','video/mp4',300000000);
 const gallery=mediaGallery([one,two]),container=el('div',''),c1=mediaCard(container,one,gallery),c2=mediaCard(container,two,gallery),cv=mediaCard(container,video,gallery),cb=mediaCard(container,big,gallery);
@@ -89,3 +89,25 @@ oldCount=fetches.length;await thumbnailAfterUpload('studio','studio',new File(['
 assert.equal(objectURLs.size,0);
 console.log('PASS cache reuse, stored thumbnail, background image prefetch (no video), upload thumbnail, unchanged Studio.');
 console.log('PASS lazy loading, authenticated encoded URL, thumbnails (mock media), fullscreen navigation/swipe, video controls, oversize guard, mini-player seek/stop, URL cleanup, scoping and ownership condition.');
+
+// Legacy previews: one original download, write as the administrator, then load the stored preview after cache loss.
+const old=f('old','old.jpg','image/jpeg',8000000);
+const url='https://private.test/files/old/thumbnail';missing.add(url);
+let g4=mediaGallery([old]);let card=mediaCard(container,old,g4);observer.intersect(card.row.children[0]);await settle();
+assert(saved.has(url));assert.equal(card.row.children[0].children[1].hidden,false);assert(fetches.some(([u])=>u.endsWith('/files/old')));
+state.galleryCleanup();state.thumbnailCache.clear();
+let oldRequests=fetches.filter(([u])=>u.endsWith('/files/old')).length;
+g4=mediaGallery([old]);card=mediaCard(container,old,g4);observer.intersect(card.row.children[0]);await settle();
+assert.equal(fetches.filter(([u])=>u.endsWith('/files/old')).length,oldRequests);
+state.galleryCleanup();
+// A member must never write previews of another member's originals.
+currentProfile.role='member';const other={...f('other','other.jpg','image/jpeg',8000000),uploaded_by:'someone-else'};
+const otherURL='https://private.test/files/other/thumbnail';missing.add(otherURL);
+g4=mediaGallery([other]);card=mediaCard(container,other,g4);observer.intersect(card.row.children[0]);await settle();
+assert(!saved.has(otherURL));assert.equal(card.row.children[0].children[1].hidden,false);state.galleryCleanup();
+// The uploader may upgrade their own pre-existing image.
+const own={...f('own','own.jpg','image/jpeg',8000000),uploaded_by:'me'};
+const ownURL='https://private.test/files/own/thumbnail';missing.add(ownURL);
+g4=mediaGallery([own]);card=mediaCard(container,own,g4);observer.intersect(card.row.children[0]);await settle();
+assert(saved.has(ownURL));state.galleryCleanup();
+console.log('PASS legacy preview persisted, shared cache re-use, existing owner/admin authorization.');
