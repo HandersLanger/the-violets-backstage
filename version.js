@@ -1,5 +1,6 @@
-export const VERSION='V1.5.0.7';
+export const VERSION='V1.5.0.8';
 export const updates=[
+['V1.5.0.8','28.12.2026','Gemeinsame Media-Favoriten',['Bilder mit Herz markieren und gemeinsame Favoritengalerie öffnen.','Like-Zähler und Namen der Bandmitglieder anzeigen.','Likes auch direkt in der Vollbildansicht vergeben oder entfernen.']],
 ['V1.5.0.7','25.12.2026','HEIC- und HEIF-Vorschauen',['HEIC/HEIF werden direkt im Browser für Galerie, Upload und Vollbild dekodiert.','Der Decoder wird erst bei Bedarf geladen. Kleine Vorschaubilder und HEIC-Originaldateien bleiben getrennt.']],
 ['V1.5.0.6','25.12.2026','Kleine Vorschauen für vorhandene Bilder',['Bereits vorhandene Fotos werden beim ersten Anzeigen einmalig als kompakte Vorschau gespeichert, sofern du der Uploader oder Admin bist.','Bildvorschauen bis 480 Pixel und 64 KB; Originale bleiben unverändert.','Speichern im Hintergrund, weiterhin Lazy Loading und bestehende Zugriffsrechte.']],
 ['V1.5.0.5','24.12.2026','Schnellere Vault-Mediengalerie',['Sichtbare Bilder zuerst, weitere Bilder im Hintergrund und begrenzter Vorschaubild-Cache.','Videos werden weiterhin bedarfsgerecht geladen.','Beim Upload werden kleine Bildvorschauen erzeugt. Die gemeinsame Speicherung benötigt den Vault-Worker 1.6.']],
