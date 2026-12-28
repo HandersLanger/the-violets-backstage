@@ -10,7 +10,7 @@ import {showGuest,closeGuest} from "./guest.js?v=2";
 import {showRent,closeRent,rentOutstanding} from "./rent.js?v=9";
 import {showWiki,closeWiki} from "./wiki.js?v=1.3.8.8";
 import {showSocial,closeSocial} from "./social.js";
-import {showVault,closeVault} from "./vault.js?v=1.5.0.7";
+import {showVault,closeVault} from "./vault.js?v=1.5.0.8";
 import {showBoard,closeBoard} from "./blackboard.js?v=1.4.0.0";
 import {showMission,closeMission} from "./mission.js?v=1.4.0.0";
 import {showRehearsal,closeRehearsal} from "./rehearsal.js?v=1.3.0.10";
